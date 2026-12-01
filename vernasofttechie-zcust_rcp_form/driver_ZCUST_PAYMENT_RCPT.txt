@@ -1,0 +1,298 @@
+***********************************************************************
+* Program Title: Customer Receipt ( TCODE: ZCR)                       *
+* Created by   : Lebechi Joseph(User ID : ABAP02)   Date : 01.04.2019 *
+* Description  : This form used to issue customer receipts            *
+* Module name  : FI                                                   *
+* Type         : Report/Smartform                                     *
+* Functional   : Ademola                                              *
+* Special note :                                                      *
+*---------------------------------------------------------------------*
+* Related Objects: Trans Action Code<ZCR>                             *
+*---------------------------------------------------------------------*
+*                       Modification History                          *
+*---------------------------------------------------------------------*
+* Date     | USER ID       | CR#   | Transport  | Mod.Key             *
+*----------|---------------|-------|------------|---------------------*
+*01.04.2019| ABAP02        |       |            | Intital Version     *
+*----------|---------------|-------|------------|---------------------*
+*---------------------------------------------------------------------*
+
+REPORT  ZCUST_PAYMENT_RCPT.
+TABLES: BSIK.
+TYPE-POOLS: vrm.
+
+DATA: gt_list     TYPE vrm_values.
+DATA: gwa_list    TYPE vrm_value.
+DATA: gt_values   TYPE TABLE OF dynpread,
+      gwa_values  TYPE dynpread.
+
+DATA: gv_selected_value(10) TYPE c.
+DATA: lt_bsid TYPE TABLE OF bsid,
+      ls_bsid TYPE bsid.
+DATA: w_form_name TYPE rs38l_fnam,
+      w_outoptions TYPE ssfcompop,
+      ls_outputdone TYPE ssfcrescl.
+DATA:
+lv_user TYPE TXT50,
+ret TYPE TABLE OF BAPIRET2,
+LOGONDATA  LIKE  BAPILOGOND ,
+DEFAULTS  LIKE  BAPIDEFAUL ,
+ADDRESS  LIKE  BAPIADDR3,
+COMPANY LIKE  BAPIUSCOMP,
+SNC LIKE  BAPISNCU,
+REF_USER LIKE  BAPIREFUS,
+ALIAS LIKE  BAPIALIAS,
+*"     VALUE(UCLASS) TYPE  BAPIUCLASS OPTIONAL
+LASTMODIFIED TYPE  BAPIMODDAT,
+ISLOCKED TYPE  BAPISLOCKD.
+
+
+DATA: lv_bank TYPE hkont,
+      nv_bank TYPE saknr,
+      bktxt TYPE TXT50,
+           v_len TYPE I,
+           v_OFF TYPE I,
+           LAST_ONE TYPE I,
+      ls_t012k TYPE T012K,
+      lt_t012k TYPE TABLE OF T012K,
+      ls_t012t TYPE t012t,
+      poster TYPE txt50.
+TYPES: BEGIN OF ty_sel,
+        bukrs TYPE bsik-bukrs,                        " Company Code
+        gjahr TYPE bsik-gjahr,                        " Fiscal Year
+        waers TYPE bsik-waers,                        " Currency Key
+        kunnr TYPE bsid-kunnr,                        " Account Number
+        belnr TYPE bsik-belnr,                        " Accounting
+      END OF ty_sel.
+DATA: lt_sel TYPE TABLE OF ty_sel,
+      ls_sel TYPE ty_sel.
+DATA: ls_bkpf TYPE bkpf,
+      lt_bseg TYPE TABLE OF bseg,
+      ls_bseg TYPE bseg.
+
+SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE text-001.
+PARAMETERS: p_ccode TYPE bsik-bukrs OBLIGATORY.
+**Begin of changes <Mod01>
+*SELECT-OPTIONS: p_doc FOR bsik-belnr OBLIGATORY.
+SELECT-OPTIONS: s_doc FOR bsik-belnr OBLIGATORY.
+**End of changes <Mod01>
+PARAMETERS: p_pyear TYPE bsik-gjahr OBLIGATORY.
+
+
+PARAMETERS: lang LIKE sy-langu AS LISTBOX VISIBLE LENGTH 15.
+
+SELECTION-SCREEN END OF BLOCK b1.
+
+*At Selection Screen
+*--------------------------------------------------------------*
+AT SELECTION-SCREEN ON lang.
+  CLEAR: gwa_values, gt_values.
+  REFRESH gt_values.
+  gwa_values-fieldname = 'LANG'.
+  APPEND gwa_values TO gt_values.
+  CALL FUNCTION 'DYNP_VALUES_READ'
+    EXPORTING
+      dyname             = sy-cprog
+      dynumb             = sy-dynnr
+      translate_to_upper = 'X'
+    TABLES
+      dynpfields         = gt_values.
+
+  READ TABLE gt_values INDEX 1 INTO gwa_values.
+  IF sy-subrc = 0 AND gwa_values-fieldvalue IS NOT INITIAL.
+    READ TABLE gt_list INTO gwa_list
+                      WITH KEY key = gwa_values-fieldvalue.
+    IF sy-subrc = 0.
+      gv_selected_value = gwa_list-key.
+    ENDIF.
+  ENDIF.
+*--------------------------------------------------------------*
+*Initialization
+*--------------------------------------------------------------*
+INITIALIZATION.
+CLEAR: gt_list.
+
+  gwa_list-key = 'E'.
+  gwa_list-text = 'English'.
+  APPEND gwa_list TO gt_list.
+  gwa_list-key = 'F'.
+  gwa_list-text = 'French'.
+  APPEND gwa_list TO gt_list.
+CLEAR: gwa_list.
+
+  CALL FUNCTION 'VRM_SET_VALUES'
+    EXPORTING
+      id              = 'LANG'
+      values          = gt_list
+    EXCEPTIONS
+      id_illegal_name = 1
+      OTHERS          = 2.
+*--------------------------------------------------------------*
+*Start of Selection
+
+START-OF-SELECTION.
+
+
+SELECT * FROM bseg into CORRESPONDING FIELDS OF TABLE lt_sel                  "#EC CI_DB_OPERATION_OK[2431747]
+  WHERE bukrs = p_ccode AND belnr IN s_doc AND gjahr = p_pyear.
+
+  IF sy-subrc EQ 0.
+
+SELECT * FROM bsid INTO CORRESPONDING FIELDS OF TABLE lt_bsid                 "#EC CI_DB_OPERATION_OK[2602107]
+  FOR ALL ENTRIES IN lt_sel WHERE
+  bukrs = lt_sel-bukrs AND belnr IN s_doc  AND gjahr =
+lt_sel-gjahr AND ( blart = 'DZ' OR blart = 'ZT' OR blart = 'CR' OR
+blart =
+'DA' ).
+
+SELECT * FROM bsad APPENDING TABLE lt_bsid                                      "#EC CI_DB_OPERATION_OK[2602107]
+  FOR ALL ENTRIES IN lt_sel WHERE
+  bukrs = lt_sel-bukrs  AND belnr IN s_doc AND gjahr = lt_sel-gjahr
+   AND ( blart = 'DZ' OR blart = 'ZT' OR blart = 'CR' OR blart =
+'DA' ).
+
+  ELSE.
+
+MESSAGE: 'Please enter correct Document No.'(001) TYPE 'S' DISPLAY
+LIKE 'E'.
+STOP.
+
+  ENDIF.
+
+LOOP AT lt_bsid INTO ls_bsid.
+
+  SELECT single * from bkpf INTO ls_bkpf WHERE
+    bukrs = ls_bsid-bukrs  AND belnr = ls_bsid-belnr AND
+    gjahr = ls_bsid-gjahr.
+
+    SELECT single * from bseg INTO ls_bseg WHERE                            "#EC CI_DB_OPERATION_OK[2431747]
+    bukrs = ls_bsid-bukrs  AND belnr = ls_bsid-belnr AND
+    gjahr = ls_bsid-gjahr AND KUNNR = ''.
+
+      CALL FUNCTION 'BAPI_USER_GET_DETAIL'
+        EXPORTING
+          username             = sy-uname
+       IMPORTING
+        ADDRESS              = address
+        tables
+          return               = ret     .
+
+CONCATENATE Address-firstname Address-lastname INTO lv_user
+SEPARATED BY space.
+CLEAR: ret,address.
+
+      CALL FUNCTION 'BAPI_USER_GET_DETAIL'
+        EXPORTING
+          username             = ls_bkpf-usnam
+       IMPORTING
+        ADDRESS              = address
+        tables
+          return               = ret     .
+
+CONCATENATE Address-firstname Address-lastname INTO poster
+SEPARATED BY space.
+
+
+
+CLEAR: ls_t012k.
+
+    lv_bank = ls_bseg-hkont.
+    V_LEN = strlen( lv_bank ).
+    V_OFF = V_LEN - 1.
+    LAST_ONE = lv_bank+V_OFF(1).
+
+    nv_bank = lv_bank - last_one.
+   " CONDENSE nv_bank NO-GAPS.
+
+
+CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+  EXPORTING
+    INPUT  = nv_bank
+  IMPORTING
+    OUTPUT = nv_bank.
+
+
+*    SELECT  * FROM T012K INTO TABLE lt_t012k UP TO 1 ROWS
+*      WHERE HKONT EQ nv_bank  AND BUKRS EQ ls_bsid-bukrs.
+
+      SELECT * FROM T012K INTO TABLE lt_t012k.
+
+        LOOP AT lt_t012K INTO ls_t012k WHERE HKONT EQ nv_bank  AND
+          BUKRS EQ ls_bsid-bukrs.
+
+
+        ENDLOOP.
+
+
+
+
+    SELECT SINGLE * FROM T012t INTO ls_t012T
+      WHERE HBKID = ls_t012k-hbkid AND HKTID = ls_t012k-hktid.
+
+DATA: fname TYPE TDSFNAME.
+
+CASE lang.
+  WHEN 'E'.
+    fname = 'ZCUST_RCP_FORM'.
+  WHEN 'F'.
+    fname = 'ZCUST_RCP_FORM_FR'.
+  WHEN OTHERS.
+    fname = 'ZCUST_RCP_FORM'.
+    lang = 'E'.
+ENDCASE.
+
+
+    CALL FUNCTION 'SSF_FUNCTION_MODULE_NAME'
+      EXPORTING
+        formname           = fname
+*       VARIANT            = ' '
+*       DIRECT_CALL        = ' '
+      IMPORTING
+        fm_name            = w_form_name
+      EXCEPTIONS
+        no_form            = 1
+        no_function_module = 2
+        OTHERS             = 3.
+    IF sy-subrc <> 0.
+      MESSAGE ID sy-msgid TYPE sy-msgty NUMBER sy-msgno
+              WITH sy-msgv1 sy-msgv2 sy-msgv3 sy-msgv4.
+    ENDIF.
+
+
+    CALL FUNCTION w_form_name
+      EXPORTING
+
+        lv_datum                   = sy-datum
+        rcpt_no                    = ls_bsid-belnr
+        lv_user                    = lv_user
+        kunnr                      = ls_bsid-kunnr
+        waers                      = ls_bsid-waers
+        lv_amount                  = ls_bsid-wrbtr
+        accnt                      = ls_t012k-bankn
+        bankd                      = ls_t012t-text1
+        REF                        = ls_bkpf-xblnr
+        docno                      = ls_bsid-belnr
+        received                   = ls_bseg-valut
+        poster                     = poster
+        lang                       = lang
+*     IMPORTING
+*       DOCUMENT_OUTPUT_INFO       =
+*       JOB_OUTPUT_INFO            =
+*       JOB_OUTPUT_OPTIONS         =
+*     EXCEPTIONS
+*       FORMATTING_ERROR           = 1
+*       INTERNAL_ERROR             = 2
+*       SEND_ERROR                 = 3
+*       USER_CANCELED              = 4
+*       OTHERS                     = 5
+              .
+    IF sy-subrc <> 0.
+* Implement suitable error handling here
+    ENDIF.
+
+
+
+
+  CLEAR: ls_bsid, lv_bank, nv_bank, ls_t012k, ls_t012t, ls_bkpf,fname,
+   ls_bseg.
+ENDLOOP.
