@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T10:30:35.000Z
-WAITING_ON: operator
-NOTE: Driver changes ready for all four programs (YRLB_INVOICE, ZINVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT) with the TVARVC switch. Apply docs/driver_change/<program>.abap (or .diff) in SE38, activate, transport, and tell us the result.
+STATUS: in_progress
+UPDATED: 2026-12-02T11:33:59.153Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -347,3 +347,8 @@ Every added line ends with `"BOLT`, so the change is easy to see in SE38.
 | ZSDI_INV_EXPORT | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/ZSDI_INV_EXPORT.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-ycreditnoteform/docs/driver_change/ZSDI_INV_EXPORT.diff |
 
 ZSDI_INV_EXPORT is an include: after activating it, also activate the program(s) that include it.
+
+## 2026-12-02T11:33:59.153Z — Manual activity confirmed
+Client confirmed the manual step is done: Now I'm Facing an Issues Er_entity has not been found in the report level, please find and give me the updated code, please prefer the attached image.
+
+Attached: Screenshot 2026-12-02 164013.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796211233696/`)
