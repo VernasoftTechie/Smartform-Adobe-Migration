@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T12:14:05.000Z
-WAITING_ON: operator
-NOTE: No change is needed in INVOICESET_CREATE_ENTITY or ZINVOICE (details in the entry). Please apply and activate the three programs YRLB_INVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT and confirm, or send the error.
+STATUS: in_progress
+UPDATED: 2026-12-02T12:28:57.621Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -403,3 +403,9 @@ Credit and debit notes (ZG2 / ZL2) have their own document types, so YCREDITNOTE
 **Please do**
 1. Apply and **activate the three changed programs** (links in the entries above): **YRLB_INVOICE**, **ZJ_INVOICE1**, **ZSDI_INV_EXPORT**. ZSDI_INV_EXPORT is an include, so also activate the program(s) that include it.
 2. Confirm here, or send the exact error with the program name.
+
+## 2026-12-02T12:28:57.621Z — Manual activity confirmed
+Client confirmed the manual step is done: I have faced an issue in that ZSDI_INV_EXPORT include report, the report has been activated bus when I'm checking the check getting an error.
+Please find image and give correct code or no needed, give the reason and the solutions.
+
+Attached: Screenshot 2026-12-02 175246.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796214528320/`)
