@@ -1,0 +1,68 @@
+  METHOD invoiceset_create_entity.
+
+**********************************************************************
+* Program Name : ZRLB_INVOICE_PROJECT*
+* Program Title : program for proforma & commercial invoice*
+* Program type : Odata Service*
+* Module : SD*
+* SAP Release : ECC 6 *
+* Functional Consultant: *
+* Business Owner : *
+* Technical Consultant : Kalyan Kumar.G*
+* Creation Date : *
+* T.Code : *
+* TR Number : DCDK947550*
+* Description : program for proforma & commercial invoice*
+*---------------------------------------------------------------------
+
+    DATA ls_entity LIKE er_entity.
+    DATA lv_fkdat  TYPE vbrk-fkdat.
+    DATA gv_ind    TYPE i.
+
+    io_data_provider->read_entry_data(
+        IMPORTING
+          es_data = ls_entity ).
+
+    ls_entity-vbeln = |{ ls_entity-vbeln ALPHA = IN }|.
+    ls_entity-kunnr = |{ ls_entity-kunnr ALPHA = IN }|.
+
+    lv_fkdat = ls_entity-fkdat.
+
+    IF lv_fkdat LE sy-datum.
+
+      SELECT SINGLE * FROM vbak INTO @DATA(ls_vbak)
+                                WHERE vbeln    = @ls_entity-vbeln
+                                 AND  bukrs_vf = @ls_entity-bukrs
+                                 AND kunnr     = @ls_entity-kunnr.
+      IF ls_vbak IS NOT INITIAL.
+        SELECT  ruuid,
+                vbelv,
+                vbeln,
+                vbtyp_n FROM vbfa INTO TABLE @DATA(lt_vbfa) WHERE vbelv = @ls_entity-vbeln AND vbtyp_n = 'M'.
+
+        EXPORT gv_flag  = 'X'
+               gv_vbeln = ls_entity-vbeln
+               gv_kunnr = ls_entity-kunnr
+               gv_bukrs = ls_entity-bukrs
+               lt_vbfa  = lt_vbfa TO MEMORY ID 'ZDMS_INV'.            "Exporting to yrlb_invoice
+
+        SUBMIT yrlb_invoice AND RETURN.
+
+        IMPORT gv_ind TO gv_ind FROM MEMORY ID 'ZDMS_INV_IND'.        "importing from yrlb_invoice
+
+        CASE gv_ind.
+          WHEN '1'.
+            er_entity = ls_entity.
+            er_entity-message = TEXT-001.
+          WHEN '2'.
+            er_entity-message = TEXT-002.
+          WHEN '3'.
+            er_entity-message = TEXT-003.
+        ENDCASE.
+      ELSE.
+        er_entity-message = TEXT-004.
+      ENDIF.
+    ELSE.
+      er_entity-message = TEXT-005.
+    ENDIF.
+  ENDMETHOD.
