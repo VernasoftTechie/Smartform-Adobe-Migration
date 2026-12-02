@@ -144,6 +144,12 @@ function adobeBlock(kind, ind, args, prog) {
 const results = [];
 for (const P of PROGRAMS) {
   const legacy = fs.readFileSync(path.join(SRC, P.file), 'utf8').replace(/\r\n/g, '\n').split('\n');
+  // F102: a "driver" that is a method body pasted into a report never compiles - refuse it (commented METHOD line near the
+  // top, or method parameters of an OData / class method used without a declaration)
+  const head = legacy.slice(0, 30).join('\n');
+  if (/^\*+\s*METHOD\s+\w+/im.test(head) || /\b(er_entity|er_entityset|io_data_provider|it_key_tab|io_tech_request_context)\b/i.test(legacy.join('\n'))) {
+    throw new Error(`${P.prog}: looks like a method body pasted into a report (F102) - not a print program, find the real class / method`);
+  }
   const formAt = legacy.findIndex((l) => l.includes(`'${FORM_SF}'`));
   const ssfAt = legacy.slice(0, formAt).map((l, i) => [l, i]).filter(([l]) => /CALL FUNCTION 'SSF_FUNCTION_MODULE_NAME'/.test(l)).pop()?.[1];
   if (formAt < 0 || ssfAt == null || formAt - ssfAt > 3) throw new Error(`${P.prog}: SSF_FUNCTION_MODULE_NAME for ${FORM_SF} not found`);
