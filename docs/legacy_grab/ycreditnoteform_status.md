@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T10:28:16.923Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T10:30:35.000Z
+WAITING_ON: operator
+NOTE: Driver changes ready for all four programs (YRLB_INVOICE, ZINVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT) with the TVARVC switch. Apply docs/driver_change/<program>.abap (or .diff) in SE38, activate, transport, and tell us the result.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -299,3 +299,28 @@ ZSDSN_RLB_INVOICE no longer calls YCREDITNOTEFORM: it calls ZSDSN_CRNOTE_SF.
 
 ## 2026-12-02T10:28:16.923Z — Manual activity confirmed
 Client confirmed the manual step is done: Consider ALL by putting the swap condition with TVARVC mode.
+
+## 2026-12-02T10:30:35.000Z — Driver changes for ALL four programs, with the TVARVC switch - one step for you
+As you asked ("Consider ALL by putting the swap condition with TVARVC mode"), the four programs that print YCREDITNOTEFORM now call **YCREDITNOTEFORM_ADT**. The Smart Form stays available through the switch.
+
+**Files on this branch** (folder `docs/driver_change/`), for each program the complete changed source (.abap) and only the changed lines (.diff):
+
+| Program | What changes |
+|---|---|
+| **YRLB_INVOICE** | the **print** path (GV_FLAG initial) prints with the Adobe form; the print dialog appears as before |
+| **ZINVOICE** | the e-mail PDF is produced by the Adobe form (no dialog, no print, as the Smart Form call) and replaces the CONVERT_OTF result; the e-mail code is unchanged |
+| **ZJ_INVOICE1** | prints with the Adobe form (print dialog as before) |
+| **ZSDI_INV_EXPORT** (include) | as ZINVOICE: the e-mail PDF comes from the Adobe form |
+
+**The switch.** In transaction **STVARV**, create the selection option **ZAB_ADOBE_SF_FALLBACK** with the value **YCREDITNOTEFORM**: all four programs then print the old Smart Form again. Without that entry, the Adobe form is used. The same switch with value YFI_BANKTRANSFER works for the bank transfer program.
+
+**Every added line is marked `"BOLT`.** The original code is unchanged: the Smart Form call sits in the ELSE branch of the switch. The parameters passed are exactly the form's parameters (checked).
+
+**Please do**
+1. **SE38 / ADT**: replace each program's source with its .abap file (or apply the .diff), check, **activate**, and record all four in a transport. ZSDI_INV_EXPORT is an include, so also activate the program(s) that include it.
+2. Confirm here that all four activated, or send the exact error message (with the program name).
+
+**Please note**
+- **YRLB_INVOICE e-mail path (GV_FLAG set) still uses the Smart Form.** That path collects the OTF of several documents (invoices and credit notes) and converts them into **one** PDF. An Adobe form produces a PDF, not OTF, so it cannot be added to that collection. Options for the next version: (a) merge the PDFs, or (b) a separate PDF attachment for the credit notes. Tell us which you prefer; until then the e-mail stays exactly as today.
+- **Batch printing (e.g. VF31 in background).** The print paths open the Adobe print dialog the same way the Smart Form call did. Please include one background run in your test.
+- This is the first activation of these changes in your system. The test of the output itself is yours (UT). If you want the test steps, ask here and we send them.

@@ -1,0 +1,78 @@
+--- YRLB_INVOICE (legacy, as in the system)
++++ YRLB_INVOICE (with the Adobe form call)
+@@ -815,6 +815,66 @@ FORM print_data .
+     ENDIF.
+ 
+     IF gv_flag IS INITIAL.                             "Condition added by Kalyan Kumar
++* BOLT (Window-5, 2026-12-02): YCREDITNOTEFORM_ADT instead of the Smart Form YCREDITNOTEFORM.
++* TVARVC selection option ZAB_ADOBE_SF_FALLBACK (type S) with LOW = YCREDITNOTEFORM
++* keeps the Smart Form call (ELSE branch, unchanged): UT comparison and rollback.
++      SELECT SINGLE low FROM tvarvc INTO @DATA(lv_bolt_sf_fallback) "BOLT
++        WHERE name = 'ZAB_ADOBE_SF_FALLBACK' "BOLT
++          AND type = 'S' "BOLT
++          AND low  = 'YCREDITNOTEFORM'. "BOLT
++      IF sy-subrc <> 0. "BOLT
++        DATA ls_bolt_outparams TYPE sfpoutputparams. "BOLT
++        DATA ls_bolt_docparams TYPE sfpdocparams. "BOLT
++        DATA lv_bolt_fm_name   TYPE funcname. "BOLT
++* as the Smart Form call without output options: the print dialog appears
++        CALL FUNCTION 'FP_JOB_OPEN' "BOLT
++          CHANGING "BOLT
++            ie_outputparams = ls_bolt_outparams "BOLT
++          EXCEPTIONS "BOLT
++            cancel          = 1 "BOLT
++            usage_error     = 2 "BOLT
++            system_error    = 3 "BOLT
++            internal_error  = 4 "BOLT
++            OTHERS          = 5. "BOLT
++        IF sy-subrc = 0. "BOLT
++          TRY. "BOLT
++            CALL FUNCTION 'FP_FUNCTION_MODULE_NAME' "BOLT
++              EXPORTING "BOLT
++                i_name     = 'YCREDITNOTEFORM_ADT' "BOLT
++              IMPORTING "BOLT
++                e_funcname = lv_bolt_fm_name. "BOLT
++            ls_bolt_docparams-langu = sy-langu. "BOLT
++            CALL FUNCTION lv_bolt_fm_name "BOLT
++              EXPORTING "BOLT
++                /1bcdwb/docparams   = ls_bolt_docparams "BOLT
++                c_name1             = c_name1 "BOLT
++                c_ort01             = c_ort01 "BOLT
++                landx50             = landx50 "BOLT
++                c_stras             = c_stras "BOLT
++                c_pstlz             = c_pstlz "BOLT
++                v_flag              = v_flag "BOLT
++                v1_fkart            = v1_fkart "BOLT
++                v1_vbeln            = v1_vbeln "BOLT
++                v2_bezei            = v2_bezei "BOLT
++                v1_waerk            = v1_waerk "BOLT
++              TABLES "BOLT
++                it_vbrp             = it_vbrp "BOLT
++              EXCEPTIONS "BOLT
++                usage_error         = 1 "BOLT
++                system_error        = 2 "BOLT
++                internal_error      = 3 "BOLT
++                OTHERS              = 4. "BOLT
++            IF sy-subrc <> 0. "BOLT
++              MESSAGE |YCREDITNOTEFORM_ADT: output error { sy-subrc }| TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++            ENDIF. "BOLT
++            CATCH cx_fp_api_repository cx_fp_api_usage cx_fp_api_internal INTO DATA(lo_bolt_fp_error). "BOLT
++            MESSAGE lo_bolt_fp_error->get_text( ) TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++          ENDTRY. "BOLT
++          CALL FUNCTION 'FP_JOB_CLOSE' "BOLT
++            EXCEPTIONS "BOLT
++              OTHERS = 1. "BOLT
++        ENDIF. "BOLT
++      ELSE. "BOLT
+       CALL FUNCTION lv_fname
+         EXPORTING
+           c_name1  = c_name1
+@@ -830,6 +890,8 @@ FORM print_data .
+           v1_waerk = v1_waerk
+         TABLES
+           it_vbrp  = it_vbrp.
++      ENDIF. "BOLT
++* BOLT end of change
+ 
+ 
+     ELSE.
