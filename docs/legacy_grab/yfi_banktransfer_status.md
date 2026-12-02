@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: in_progress
-UPDATED: 2026-12-02T10:27:40.408Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T10:30:53.000Z
+WAITING_ON: operator
+NOTE: The bank transfer driver change already has the TVARVC switch. Please apply docs/driver_change/YFI_BANKTRANSFER.abap in SE38, activate, and confirm the activation (or send the error).
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -167,3 +167,10 @@ The Adobe form is complete, but the print program **YFI_BANKTRANSFER** (T-code Z
 
 ## 2026-12-02T10:27:40.408Z — Manual activity confirmed
 Client confirmed the manual step is done: Consider ALL by putting the swap condition with TVARVC mode.
+
+## 2026-12-02T10:30:53.000Z — Your note "Consider ALL ... TVARVC": already in place for the bank transfer
+Thank you. The bank transfer has **one** print program, **YFI_BANKTRANSFER** (T-code ZBANKADVICE). Its driver change (previous entry) already has the switch you asked for: STVARV selection option **ZAB_ADOBE_SF_FALLBACK** with value **YFI_BANKTRANSFER** prints the old Smart Form, and without it the Adobe form is used. We applied "ALL" to the credit note, where four programs were changed (see that ticket).
+
+**Still needed from you.** Your confirmation does not say whether the driver change was applied. Please:
+1. **SE38 / ADT**: apply `docs/driver_change/YFI_BANKTRANSFER.abap` (or the .diff), **activate**, and record it in a transport.
+2. Confirm here that it activated, or send the exact error message.
