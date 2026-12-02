@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: open_for_concerns
-UPDATED: 2026-12-02T10:22:07.923Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T10:22:32.000Z
+WAITING_ON: operator
+NOTE: Next: the print program change, so that credit / debit notes print with the Adobe form. Please tell us which program (T-code) you print credit notes from - or reply 'all' and we change the four programs listed in the entry.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -250,3 +250,24 @@ Thank you for confirming that YCREDITNOTEFORM_INT and YCREDITNOTEFORM_ADT now wo
 
 ## 2026-12-02T10:22:07.923Z — Concern raised
 hey i need to know the smart form of YCREDITNOTEFORM driver program, Please give the related details.
+
+## 2026-12-02T10:22:32.000Z — Next: change the print program to call the Adobe form - which program do you print credit notes from?
+The Adobe form is complete. Your print programs still call the Smart Form YCREDITNOTEFORM, so printing from SAP still produces the old form. We will now change the print program, so that it calls **YCREDITNOTEFORM_ADT**. The Smart Form stays available behind a switch for comparison and rollback.
+
+**Which program do you use?** In your system six active programs call YCREDITNOTEFORM, and there is no output-type (NACE) entry for it:
+
+| Program | Description |
+|---|---|
+| **YRLB_INVOICE** | DCP Invoice print |
+| **ZINVOICE** | Invoice print (uses the include ZSDI_INV_EXPORT) |
+| **ZJ_INVOICE1** | Invoice print |
+| **ZSDI_INV_EXPORT** | include (export invoices) |
+| ZTEST_1, ZTEST_INVOICE | look like test programs - not changed unless you ask |
+
+Note: ZSDSN_RLB_INVOICE now calls ZSDSN_CRNOTE_SF, not YCREDITNOTEFORM.
+
+**Please reply here** with the program or T-code you use to print credit / debit notes. **If you are not sure, reply "all"**: we then change YRLB_INVOICE, ZINVOICE, ZJ_INVOICE1 and ZSDI_INV_EXPORT, each the same way.
+
+**What you will receive** (as for the bank transfer):
+- for each program, the complete changed source and a diff, to apply in SE38 / ADT;
+- the Smart Form call stays; the STVARV selection option **ZAB_ADOBE_SF_FALLBACK** with value **YCREDITNOTEFORM** switches back to the Smart Form.
