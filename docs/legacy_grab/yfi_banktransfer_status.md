@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: in_progress
-UPDATED: 2026-12-02T09:13:01.976Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: completed
+UPDATED: 2026-12-02T09:40:56.000Z
+WAITING_ON: 
+NOTE: Closed on your confirmation that the interface and the form work as expected. Raise a concern any time if you need a follow-up change.
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -133,3 +133,12 @@ The points to look at in the preview are unchanged (previous entry): fonts, line
 
 ## 2026-12-02T09:13:01.976Z — Manual activity confirmed
 Client confirmed the manual step is done: The YFI_BANKTRANSFER_ADT Interface and the form also have working as expected way, please close it.
+
+## 2026-12-02T09:40:56.000Z — Completed
+Thank you for confirming that YFI_BANKTRANSFER_INT and YFI_BANKTRANSFER_ADT work as expected in your system. The migration of YFI_BANKTRANSFER is closed.
+
+**What you have:** version 1, exactly the legacy design:
+- the bank letter, the transfer table with the repeating heading, the closing block and the "Re-Printed" watermark;
+- all variable texts prepared in the interface, no scripts.
+
+**If you notice anything later** (fonts, positions, very large amounts, long names), raise it here and we will do a follow-up version. A printout of the old Smart Form for the same document helps us match it exactly.
