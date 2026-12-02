@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T08:59:58.193Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T09:05:49.000Z
+WAITING_ON: operator
+NOTE: Form rebuilt into your recreated YCREDITNOTEFORM_ADT. In abapGit switch to branch vernasofttechie-ycreditnoteform BEFORE pulling, untick every deletion abapGit proposes, activate YCREDITNOTEFORM_INT then YCREDITNOTEFORM_ADT, preview a ZG2 and a ZL2 note.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -174,3 +174,20 @@ If anything differs, a printout (PDF) of the same document from the old Smart Fo
 
 ## 2026-12-02T08:59:58.193Z — Manual activity confirmed
 Client confirmed the manual step is done: I have faced an issue like after pulled the changes in GUI, The Form has not been found, please make it as usable and do the process.
+
+## 2026-12-02T09:05:49.000Z — Form rebuilt into your recreated form - please pull from THIS branch and untick deletions
+Thank you for the report and for recreating the form.
+
+**What happened.** Your new empty YCREDITNOTEFORM_ADT was pushed to the **bank transfer branch** (vernasofttechie-yfi_banktransfer), not to this one. We copied it here unchanged and rebuilt the complete Context and layout into it. It is the same version 1 as before, and all checks pass again.
+
+**Why the form most likely disappeared.** All the migration branches use the same SAP package, **ZAB_ADOBE**. When abapGit pulls a branch, it treats every object of the package that is not on that branch as "deleted" and offers to delete it in SAP. Pulling the bank transfer branch (which has no credit note form) therefore offered to delete YCREDITNOTEFORM_ADT, and the deletion went through. If the form disappeared in a different way (for example abapGit showed an error during the credit note pull), please send the exact abapGit message.
+
+**Please do (one step, in this order)**
+1. **abapGit**: open the repository of package ZAB_ADOBE and check the branch shown at the top. If it is not **vernasofttechie-ycreditnoteform**, switch to it first (Branch > Switch).
+2. **Pull.** If abapGit lists objects to **delete** (for example YFI_BANKTRANSFER_*, YFI_CHEQUEVOUCHER_*, YMMSLGRNNOTE_*, ZCUST_RCP_FORM_*), **untick them all** - nothing should be deleted. Only YCREDITNOTEFORM_INT and YCREDITNOTEFORM_ADT should be updated.
+3. **Activate YCREDITNOTEFORM_INT first, then YCREDITNOTEFORM_ADT.** If SAP or abapGit reports an error, send the exact message (Report a problem).
+4. **Preview** one ZG2 credit note and one ZL2 debit note, then confirm here, or tell us what differs (a screenshot helps).
+
+Please do not push from this repository while it is on another ticket's branch. Each ticket's objects belong only on its own branch.
+
+The points to look at in the preview are unchanged (previous entry): logo, fonts, the title box, line positions, several items.
