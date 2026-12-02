@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: completed
-UPDATED: 2026-12-02T09:40:56.000Z
-WAITING_ON: 
-NOTE: Closed on your confirmation that the interface and the form work as expected. Raise a concern any time if you need a follow-up change.
+STATUS: waiting_manual
+UPDATED: 2026-12-02T10:22:06.000Z
+WAITING_ON: operator
+NOTE: Driver change ready: report YFI_BANKTRANSFER (T-code ZBANKADVICE) now prints with the Adobe form. Apply docs/driver_change/YFI_BANKTRANSFER.abap in SE38 (or the .diff), activate, and tell us the result.
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -142,3 +142,25 @@ Thank you for confirming that YFI_BANKTRANSFER_INT and YFI_BANKTRANSFER_ADT work
 - all variable texts prepared in the interface, no scripts.
 
 **If you notice anything later** (fonts, positions, very large amounts, long names), raise it here and we will do a follow-up version. A printout of the old Smart Form for the same document helps us match it exactly.
+
+
+## 2026-12-02T10:22:06.000Z — Driver change ready: the print program now calls the Adobe form - one step for you
+The Adobe form is complete, but the print program **YFI_BANKTRANSFER** (T-code ZBANKADVICE) still calls the Smart Form. We have now prepared the change of the print program, so that ZBANKADVICE prints the Adobe form YFI_BANKTRANSFER_ADT.
+
+**Files on this branch** (folder `docs/driver_change/`):
+- `YFI_BANKTRANSFER.abap`: the complete program with the change, ready to paste;
+- `YFI_BANKTRANSFER.diff`: only the changed lines, if you prefer to apply them by hand.
+
+**What changes** (every added line is marked `"BOLT`; nothing else is touched):
+1. **In FORM DISPLAY_FORM:** before the Smart Form call, the program now calls the new FORM DISPLAY_ADOBE_FORM.
+2. **New FORM DISPLAY_ADOBE_FORM:** prints YFI_BANKTRANSFER_ADT with the same data as before (FP_JOB_OPEN / FP_FUNCTION_MODULE_NAME / FP_JOB_CLOSE). The print dialog appears as before.
+3. **Reprint log:** after a real print (a spool request was created), the program writes YFI_BANKADVICE as before, so the next print of the same document shows "Re-Printed".
+4. **Smart Form kept as a fallback:** if transaction **STVARV** has the selection option **ZAB_ADOBE_SF_FALLBACK** with value **YFI_BANKTRANSFER**, the program prints the old Smart Form instead. Without that entry, the Adobe form is used.
+
+**Please do**
+1. **SE38 / ADT**: open **YFI_BANKTRANSFER**, replace the source with `YFI_BANKTRANSFER.abap` (or apply the .diff), check, **activate**, and record it in a transport.
+2. Confirm here that it activated, or send the exact error message.
+
+**Please note**
+- **LV_KTEXT is not passed to the Adobe form.** The Smart Form call passes LV_KTEXT (profit centre text), but the form has no such parameter: the Smart Form export we migrated has none either, and the form prints nothing from it. If your Smart Form in the system does print it, tell us and we add it.
+- **First activation.** This is the first activation of the change in your system. The check for "a spool request was created" uses the field SPOOLIDS of the Adobe job result. If SAP reports it unknown, send the message and we adjust it right away.

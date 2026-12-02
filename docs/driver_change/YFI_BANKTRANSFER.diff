@@ -1,0 +1,105 @@
+--- YFI_BANKTRANSFER (legacy, as in the system)
++++ YFI_BANKTRANSFER (with the Adobe form call)
+@@ -553,6 +553,18 @@ FORM display_form .
+     EXIT.
+ 
+   ELSE.
++* BOLT (Window-7, 2026-12-02): print with the Adobe form YFI_BANKTRANSFER_ADT.
++* TVARVC selection option ZAB_ADOBE_SF_FALLBACK (type S) with LOW = YFI_BANKTRANSFER
++* switches this program back to the Smart Form below (UT comparison, rollback).
++    SELECT SINGLE low FROM tvarvc INTO @DATA(lv_sf_fallback) "BOLT
++      WHERE name = 'ZAB_ADOBE_SF_FALLBACK' "BOLT
++        AND type = 'S' "BOLT
++        AND low  = 'YFI_BANKTRANSFER'. "BOLT
++    IF sy-subrc <> 0. "BOLT
++      PERFORM display_adobe_form. "BOLT
++      RETURN. "BOLT
++    ENDIF. "BOLT
++* BOLT end of change - the Smart Form call below is unchanged
+ 
+     DATA lv_fmname TYPE rs38l_fnam.
+     CLEAR lv_fmname.
+@@ -807,3 +819,83 @@ FORM select_data_for_print .
+   ENDLOOP.
+ 
+ ENDFORM.                    " SELECT_DATA_FOR_PRINT
++
++*&---------------------------------------------------------------------*
++*&      Form  DISPLAY_ADOBE_FORM - BOLT (Window-7, 2026-12-02)
++*&---------------------------------------------------------------------*
++* Prints the bank transfer letter with the Adobe form YFI_BANKTRANSFER_ADT, with the
++* same data as the Smart Form call in DISPLAY_FORM. The print dialog appears as before
++* (no output options are passed). LS_OUTPUTDONE-OUTPUTDONE is set when a spool request
++* was created, so the reprint log YFI_BANKADVICE is written as after the Smart Form.
++*----------------------------------------------------------------------*
++FORM display_adobe_form. "BOLT
++
++  DATA ls_outputparams TYPE sfpoutputparams. "BOLT
++  DATA ls_docparams    TYPE sfpdocparams. "BOLT
++  DATA ls_job_result   TYPE sfpjoboutput. "BOLT
++  DATA lv_fm_name      TYPE funcname. "BOLT
++
++  CLEAR ls_outputdone. "BOLT
++  CALL FUNCTION 'FP_JOB_OPEN' "BOLT
++    CHANGING "BOLT
++      ie_outputparams = ls_outputparams "BOLT
++    EXCEPTIONS "BOLT
++      cancel          = 1 "BOLT
++      usage_error     = 2 "BOLT
++      system_error    = 3 "BOLT
++      internal_error  = 4 "BOLT
++      OTHERS          = 5. "BOLT
++  IF sy-subrc <> 0. "BOLT
++    RETURN.   " print dialog cancelled or no output device: nothing printed, nothing logged "BOLT
++  ENDIF. "BOLT
++
++  TRY. "BOLT
++      CALL FUNCTION 'FP_FUNCTION_MODULE_NAME' "BOLT
++        EXPORTING "BOLT
++          i_name     = 'YFI_BANKTRANSFER_ADT' "BOLT
++        IMPORTING "BOLT
++          e_funcname = lv_fm_name. "BOLT
++    CATCH cx_fp_api_repository cx_fp_api_usage cx_fp_api_internal INTO DATA(lo_fp_error). "BOLT
++      MESSAGE lo_fp_error->get_text( ) TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++      CALL FUNCTION 'FP_JOB_CLOSE' "BOLT
++        EXCEPTIONS "BOLT
++          OTHERS = 1. "BOLT
++      RETURN. "BOLT
++  ENDTRY. "BOLT
++
++  ls_docparams-langu = sy-langu. "BOLT
++  CALL FUNCTION lv_fm_name "BOLT
++    EXPORTING "BOLT
++      /1bcdwb/docparams   = ls_docparams "BOLT
++      is_bnka             = ls_bnka_sf "BOLT
++      iv_bank_name        = lv_bank_name "BOLT
++      iv_bank_accnt       = lv_bank_accnt "BOLT
++      iv_amnt_words       = ls_amnt_words "BOLT
++      iv_transaction_amnt = lv_dmbtr "BOLT
++      iv_curr             = lv_waers "BOLT
++      lv_watermark        = lv_watermark "BOLT
++      lv_name1            = lv_name1 "BOLT
++    TABLES "BOLT
++      it_xfer_details     = lt_xfer_details "BOLT
++    EXCEPTIONS "BOLT
++      usage_error         = 1 "BOLT
++      system_error        = 2 "BOLT
++      internal_error      = 3 "BOLT
++      OTHERS              = 4. "BOLT
++  IF sy-subrc <> 0. "BOLT
++    MESSAGE |Adobe form YFI_BANKTRANSFER_ADT: output error { sy-subrc }| TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++  ENDIF. "BOLT
++
++  CALL FUNCTION 'FP_JOB_CLOSE' "BOLT
++    IMPORTING "BOLT
++      e_result       = ls_job_result "BOLT
++    EXCEPTIONS "BOLT
++      usage_error    = 1 "BOLT
++      system_error   = 2 "BOLT
++      internal_error = 3 "BOLT
++      OTHERS         = 4. "BOLT
++  IF sy-subrc = 0 AND lines( ls_job_result-spoolids ) > 0. "BOLT
++    ls_outputdone-outputdone = abap_true. "BOLT
++  ENDIF. "BOLT
++
++ENDFORM.                    " DISPLAY_ADOBE_FORM "BOLT
