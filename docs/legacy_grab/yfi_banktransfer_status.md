@@ -174,3 +174,21 @@ Thank you. The bank transfer has **one** print program, **YFI_BANKTRANSFER** (T-
 **Still needed from you.** Your confirmation does not say whether the driver change was applied. Please:
 1. **SE38 / ADT**: apply `docs/driver_change/YFI_BANKTRANSFER.abap` (or the .diff), **activate**, and record it in a transport.
 2. Confirm here that it activated, or send the exact error message.
+
+
+## 2026-12-02T10:49:04.000Z — Where to find the print program change (it is not in abapGit)
+**These programs are not in abapGit - that is expected.** abapGit shows only the objects of package **ZAB_ADOBE** (the interface and the form). The print programs belong to other packages (ZFI, ZSD), so they are delivered as **source files** on this branch, and you apply them in SE38 (or ADT).
+
+**How to apply a program change**
+1. Open the file's link below in a browser. The "raw" link shows the plain source, ready to copy.
+2. **SE38**: enter the program name, choose Change, and **select all and replace** the source with the copied text. Alternatively, apply only the lines in the .diff file: lines starting with "+" are added, nothing is removed.
+3. **Check (Ctrl+F2), Activate (Ctrl+F3)**, and save in a transport.
+4. Confirm here, or send the exact error message with the program name.
+
+Every added line ends with `"BOLT`, so the change is easy to see in SE38.
+
+**File**
+
+| Program | Complete source (raw, to copy) | Only the changes |
+|---|---|---|
+| YFI_BANKTRANSFER | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-yfi_banktransfer/docs/driver_change/YFI_BANKTRANSFER.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-yfi_banktransfer/docs/driver_change/YFI_BANKTRANSFER.diff |
