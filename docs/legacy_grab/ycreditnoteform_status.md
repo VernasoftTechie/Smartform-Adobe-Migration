@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T08:06:17.000Z
-WAITING_ON: operator
-NOTE: The complete form is ready. One step for you: pull this branch in abapGit, activate YCREDITNOTEFORM_INT and then YCREDITNOTEFORM_ADT, preview a ZG2 credit note and a ZL2 debit note, and tell us what you see.
+STATUS: in_progress
+UPDATED: 2026-12-02T08:59:58.193Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -171,3 +171,6 @@ Two checks could not run, because there is no wizard form and no printout of thi
 5. **Several items.** Every row shows the document total, and a TOTAL line follows each item with a running sum, exactly as the Smart Form does today. The column headings print once, at the top of the table.
 
 If anything differs, a printout (PDF) of the same document from the old Smart Form lets us match it exactly in the next version.
+
+## 2026-12-02T08:59:58.193Z — Manual activity confirmed
+Client confirmed the manual step is done: I have faced an issue like after pulled the changes in GUI, The Form has not been found, please make it as usable and do the process.
