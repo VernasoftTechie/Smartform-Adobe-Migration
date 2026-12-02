@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T09:37:33.000Z
-WAITING_ON: operator
-NOTE: Logo fix ready. On branch vernasofttechie-ycreditnoteform (switch first), pull - untick every deletion - activate YCREDITNOTEFORM_ADT and preview a ZG2 and a ZL2 note; tell us if the logo now prints and everything else looks right.
+STATUS: in_progress
+UPDATED: 2026-12-02T09:48:29.854Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -214,3 +214,9 @@ Everything else is unchanged, and all checks pass again.
    - **The logo.** Does it print now? If it prints but in the wrong place or size, tell us where it should be (the Smart Form puts it top left, 3.79 x 2.91 cm).
    - **If there is still no logo,** please check in SE78 that GRAPHICS / DANGOTE LOGO / BMAP exists as a **colour** graphic in this client. If you can debug, also check that GV_LOGO is filled after the Initialization.
    - **The rest of the form:** title box, address, table, amount in words, signature lines. Does it match the Smart Form?
+
+## 2026-12-02T09:48:29.854Z — Manual activity confirmed
+Client confirmed the manual step is done: In that YCREDITNOTEFORM_ADT form has been getting an error GV_logo and graphics node also not found, please try to fix it in the form and give as expected way business.
+here I attached the error in image format,
+
+Attached: Screenshot 2026-12-02 151131.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796204905226/`)
