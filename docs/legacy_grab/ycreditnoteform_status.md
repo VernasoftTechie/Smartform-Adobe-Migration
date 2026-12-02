@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T09:48:29.854Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T09:55:32.000Z
+WAITING_ON: operator
+NOTE: The error means the INTERFACE in your system is an older version without GV_LOGO. Pull this branch with YCREDITNOTEFORM_INT selected, ACTIVATE YCREDITNOTEFORM_INT first (check that GV_LOGO is in its global data), then activate YCREDITNOTEFORM_ADT and preview.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -220,3 +220,16 @@ Client confirmed the manual step is done: In that YCREDITNOTEFORM_ADT form has b
 here I attached the error in image format,
 
 Attached: Screenshot 2026-12-02 151131.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796204905226/`)
+
+## 2026-12-02T09:55:32.000Z — Cause of "Field GV_LOGO does not exist": the interface update is not yet in your system - one step
+Thank you for the screenshot. It shows exactly what is missing. The form refers to the global field **GV_LOGO**, and SAP says this field does not exist in **YCREDITNOTEFORM_INT**. So your system still has an **older version of the interface**, from before the logo was added.
+
+GV_LOGO has been in the interface on this branch since the layout delivery (it holds the logo read from SE78), and nothing in the form or the interface needs to change. Our previous entry said "the interface is unchanged". That was true for that delivery, but your system never received the interface version with GV_LOGO. We should have said so. Sorry for the extra round.
+
+**Please do (in this order)**
+1. **abapGit**: the ZAB_ADOBE repository on branch **vernasofttechie-ycreditnoteform** (switch first if needed). **Pull**, and make sure **YCREDITNOTEFORM_INT is selected** in the list (it should show as changed). Untick every deletion abapGit proposes.
+2. **SFP**: open **YCREDITNOTEFORM_INT** and check under **Global Definitions → Global Data** that **GV_LOGO (TYPE XSTRING)** is listed. Then **activate YCREDITNOTEFORM_INT**. If activation reports an error, send the exact message.
+3. **Activate YCREDITNOTEFORM_ADT.** The two "GV_LOGO does not exist" errors disappear once the interface is active.
+4. **Preview** one ZG2 credit note and one ZL2 debit note. Confirm here, or tell us what differs. Is the logo shown, and in the right place?
+
+If GV_LOGO is still not in the interface after the pull, please send a screenshot of the abapGit pull list (which objects it shows). Then we know whether abapGit sees the interface change.
