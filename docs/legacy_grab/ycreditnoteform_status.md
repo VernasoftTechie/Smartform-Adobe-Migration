@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T09:17:58.519Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T09:37:33.000Z
+WAITING_ON: operator
+NOTE: Logo fix ready. On branch vernasofttechie-ycreditnoteform (switch first), pull - untick every deletion - activate YCREDITNOTEFORM_ADT and preview a ZG2 and a ZL2 note; tell us if the logo now prints and everything else looks right.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -194,3 +194,23 @@ The points to look at in the preview are unchanged (previous entry): logo, fonts
 
 ## 2026-12-02T09:17:58.519Z — Manual activity confirmed
 Client confirmed the manual step is done: The GV_logo has not been presented, please check the related field and give me the updated one.
+
+## 2026-12-02T09:37:33.000Z — Logo fixed - please pull, activate and preview again
+Thank you. Your push shows that the form **imported and activated** in your system. Your report is that the logo (GV_LOGO) does not show.
+
+**Cause.** The logo is read at print time from SE78 (DANGOTE LOGO, colour) into GV_LOGO. In the form, a graphic node passes GV_LOGO to the logo image. Your own forms that print a logo this way (ZSD_IVORY_FORM, ZSDAF_V3_SEA001) also list the logo field itself (LOGO / G_LOGO) as a field in the Context, right before the graphic node. We had left that field out, so the graphic node had nothing to pass on.
+
+**Fix** (the form only, the interface is unchanged):
+- **GV_LOGO** is now in the Context, right before the graphic node.
+- The logo image is bound as in ZSDAF_V3_SEA001.
+
+Everything else is unchanged, and all checks pass again.
+
+**Please do (one step)**
+1. **abapGit**: make sure the ZAB_ADOBE repository is on branch **vernasofttechie-ycreditnoteform** (switch first if not), then **Pull**. **Untick every deletion** abapGit proposes.
+2. **Activate YCREDITNOTEFORM_ADT.**
+3. **Preview** one ZG2 credit note and one ZL2 debit note.
+4. Confirm here, or tell us what differs (a screenshot helps), in particular:
+   - **The logo.** Does it print now? If it prints but in the wrong place or size, tell us where it should be (the Smart Form puts it top left, 3.79 x 2.91 cm).
+   - **If there is still no logo,** please check in SE78 that GRAPHICS / DANGOTE LOGO / BMAP exists as a **colour** graphic in this client. If you can debug, also check that GV_LOGO is filled after the Initialization.
+   - **The rest of the form:** title box, address, table, amount in words, signature lines. Does it match the Smart Form?
