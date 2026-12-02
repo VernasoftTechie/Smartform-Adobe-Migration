@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T10:22:32.000Z
-WAITING_ON: operator
-NOTE: Next: the print program change, so that credit / debit notes print with the Adobe form. Please tell us which program (T-code) you print credit notes from - or reply 'all' and we change the four programs listed in the entry.
+STATUS: in_progress
+UPDATED: 2026-12-02T10:28:16.923Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -296,3 +296,6 @@ ZSDSN_RLB_INVOICE no longer calls YCREDITNOTEFORM: it calls ZSDSN_CRNOTE_SF.
 **How to see which program your users run.** In VF03, open a credit note (ZG2), then Goto → Header → Output, and look at the output type. In NACE (application V3), that output type shows its program and form. Or run ZJ_INVOICE1 directly with a ZG2 billing number.
 
 **Next step (see the previous entry).** These programs still call the Smart Form. We prepare the change that makes them call YCREDITNOTEFORM_ADT, with the Smart Form kept behind a switch. Please tell us which program you use, or reply "all" (YRLB_INVOICE, ZINVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT).
+
+## 2026-12-02T10:28:16.923Z — Manual activity confirmed
+Client confirmed the manual step is done: Consider ALL by putting the swap condition with TVARVC mode.
