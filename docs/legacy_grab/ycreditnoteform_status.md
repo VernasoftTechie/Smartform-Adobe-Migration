@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T12:09:54.860Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T12:14:05.000Z
+WAITING_ON: operator
+NOTE: No change is needed in INVOICESET_CREATE_ENTITY or ZINVOICE (details in the entry). Please apply and activate the three programs YRLB_INVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT and confirm, or send the error.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -381,3 +381,25 @@ I'm not getting any Code for zinvoice report in web level 404 and I'll share the
 please correct and give the correct code..
 
 Attached: METHOD invoiceset_create_entity..txt (pushed to `vernasofttechie-ycreditnoteform/concerns/1796213390168/`)
+
+## 2026-12-02T12:14:05.000Z — Answer: ZINVOICE and INVOICESET_CREATE_ENTITY need no change - only the three programs
+Thank you for the method source. It answers the open question.
+
+**1. The ZINVOICE link gives 404: that is intended.** We removed the file in our previous entry, because ZINVOICE is a copy of this method pasted into a report and cannot be activated. There is **no corrected ZINVOICE**: please do not use it, and undo the inactive version in SE38 (Utilities → Versions → Version Management, or delete the inactive version).
+
+**2. INVOICESET_CREATE_ENTITY does not need a change.** The method you sent calls no form. It:
+- reads the request;
+- puts the billing documents of the sales order into memory (ID ZDMS_INV);
+- runs **SUBMIT yrlb_invoice AND RETURN**, which prints and e-mails them.
+
+So the e-mail is done by **YRLB_INVOICE** (its e-mail part).
+
+**3. That e-mail never contains a credit or debit note.** The method selects only follow-on documents of type **'M' (invoice)**:
+
+    SELECT ... FROM vbfa ... WHERE vbelv = ... AND vbtyp_n = 'M'
+
+Credit and debit notes (ZG2 / ZL2) have their own document types, so YCREDITNOTEFORM is never called in that e-mail. The point "YRLB_INVOICE e-mail path keeps the Smart Form" from our earlier entry therefore does not affect credit notes, and nothing more is needed there. If ZG2 / ZL2 are invoice-type ('M') in your configuration, tell us and we will look again.
+
+**Please do**
+1. Apply and **activate the three changed programs** (links in the entries above): **YRLB_INVOICE**, **ZJ_INVOICE1**, **ZSDI_INV_EXPORT**. ZSDI_INV_EXPORT is an include, so also activate the program(s) that include it.
+2. Confirm here, or send the exact error with the program name.
