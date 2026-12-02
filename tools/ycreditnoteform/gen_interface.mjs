@@ -4,7 +4,8 @@
 //   node tools/ycreditnoteform/gen_interface.mjs
 // 1. base from the shared builder (parameters, globals, global initialization + %CODE6 + %CODE1 verbatim);
 // 2. BOLT additions: display table type + prepared-text globals, the item loop running the per-row
-//    program lines %CODE2 / %CODE3 / %CODE5 verbatim, %CODE4 verbatim after the loop, the window texts.
+//    program lines %CODE2 / %CODE3 / %CODE5 verbatim, %CODE4 verbatim after the loop, the window texts;
+// 3. step 2 (2026-12-02, with the layout): GV_LOGO, the SE78 logo of %GRAPHIC1 read at run time (Context graphic node GRAPHIC).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -53,6 +54,8 @@ const GLOBALS = [
   ['GV_DATE_LINE', 'STRING'],
   ['GV_TIN_LINE', 'STRING'],
   ['GV_WORDS_LINE', 'STRING'],
+  // step 2 (layout): the logo of %GRAPHIC1, read at run time from SE78 (S11 section 5, client form ZSD_IVORY_FORM)
+  ['GV_LOGO', 'XSTRING'],
 ];
 const ADD_IN = ['V2_BEZEI', 'V_FLAG'];
 const ADD_OUT = ['WA_VBRP', 'V_SLNO', 'V_NETWR', 'TOT_NETWR', 'LS_SPELL', 'LV_TOTWORDS', ...GLOBALS.map(([n]) => n)];
@@ -103,6 +106,25 @@ const INIT = [
   '" HEADERWINDOW %TEXT1 line 5 and the footer event line %TEXT10',
   'gv_tin_line   = |TIN { lv_tinno }|.',
   'gv_words_line = COND #( WHEN gv_show_table = abap_true THEN |AMOUNT IN WORDS:{ lv_totwords }.| ).',
+  '',
+  '" ===== BOLT (Window-5): logo of %GRAPHIC1 - the same SE78 graphic as the Smart Form =====================',
+  '" GRAPHICS / DANGOTE LOGO / BMAP, colour (BCOL), read at run time as the client form ZSD_IVORY_FORM does;',
+  '" a missing graphic prints no logo (as the Smart Form) instead of stopping the output.',
+  'cl_ssf_xsf_utilities=>get_bds_graphic_as_bmp(',
+  '  EXPORTING',
+  "    p_object       = 'GRAPHICS'",
+  "    p_name         = 'DANGOTE LOGO'",
+  "    p_id           = 'BMAP'",
+  "    p_btype        = 'BCOL'",
+  '  RECEIVING',
+  '    p_bmp          = gv_logo',
+  '  EXCEPTIONS',
+  '    not_found      = 1',
+  '    internal_error = 2',
+  '    OTHERS         = 3 ).',
+  'IF sy-subrc <> 0.',
+  '  CLEAR gv_logo.',
+  'ENDIF.',
 ];
 
 let s = fs.readFileSync(OUT, 'utf8');

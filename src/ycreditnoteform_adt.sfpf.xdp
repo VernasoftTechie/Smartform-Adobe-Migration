@@ -4,12 +4,82 @@
    <?formServer defaultPDFRenderFormat acrobat10.0dynamic?>
    <subform layout="tb" locale="en_IN" name="data" restoreState="auto">
       <pageSet>
-         <pageArea id="Page1" name="Page1">
-            <contentArea h="10.5in" w="8in" x="0.25in" y="0.25in"/>
-            <medium long="11in" short="8.5in" stock="letter"/>
-            <?templateDesigner expand 1?></pageArea>
-         <?templateDesigner expand 1?></pageSet>
-      <subform h="10.5in" w="8in"/>
+        <pageArea id="Page1" name="Page1">
+          <contentArea h="126.3mm" name="MAIN" w="171mm" x="7mm" y="93.3mm"/>
+          <medium long="297mm" short="210mm" stock="a4"/>
+          <field h="29.1mm" name="LOGO" w="37.9mm" x="1.7mm" y="0mm"><ui><imageEdit/></ui><bind match="dataRef" ref="$record.GRAPHIC"/></field>
+          <field h="9.4mm" name="LV_TITLE" x="58.7mm" y="6.076mm" w="142.7mm"><ui><textEdit/></ui><font size="20pt" typeface="Arial" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.LV_TITLE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.LV_TITLE" usage="importOnly"/></field>
+          <field h="9.4mm" name="LV_PLANT_DES" x="58.7mm" y="14.543mm" w="142.7mm"><ui><textEdit/></ui><font size="20pt" typeface="Arial" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.LV_PLANT_DES"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.LV_PLANT_DES" usage="importOnly"/></field>
+          <field h="5.8mm" name="TIN_LINE" x="58.7mm" y="25.033mm" w="142.7mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>TIN </text></value><bind match="dataRef" ref="$record.GV_TIN_LINE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_TIN_LINE" usage="importOnly"/></field>
+          <field h="5.8mm" name="DOC_NO_LINE" x="142.7mm" y="30.7mm" w="62mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>CN NO:</text></value><bind match="dataRef" ref="$record.GV_DOC_NO_LINE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_DOC_NO_LINE" usage="importOnly"/></field>
+          <field h="5.8mm" name="DATE_LINE" x="142.7mm" y="34.933mm" w="62mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>DATE :</text></value><bind match="dataRef" ref="$record.GV_DATE_LINE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_DATE_LINE" usage="importOnly"/></field>
+          <subform layout="position" name="TITLE" w="52.7mm" x="62.3mm" y="37.7mm">
+            <draw h="8.467mm" name="TITLE_BOX" w="52.7mm" x="0mm" y="0mm"><value><rectangle><edge thickness="1pt"/></rectangle></value></draw>
+            <field h="8.9mm" name="DOC_TITLE" x="0mm" y="2.963mm" w="52.7mm"><ui><textEdit/></ui><font size="19pt" typeface="Arial" weight="bold" underline="1"/><margin bottomInset="0mm" leftInset="1.961mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>CREDIT NOTE</text></value><bind match="dataRef" ref="$record.GV_DOC_TITLE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_DOC_TITLE" usage="importOnly"/></field>
+            <event activity="ready" name="event__ready" ref="$form"><script contentType="application/x-formcalc" runAt="server">if (Len($record.GV_DOC_TITLE.value) == 0) then $.presence = "hidden" endif</script></event>
+            <bind match="none"/>
+          </subform>
+          <draw h="5.8mm" name="TO_LABEL" x="7mm" y="53.5mm" w="172.6mm"><ui><textEdit/></ui><value><text>TO:</text></value><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <field h="5.8mm" name="C_NAME1" x="7mm" y="57.733mm" w="172.6mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.C_NAME1"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.C_NAME1" usage="importOnly"/></field>
+          <field h="5.8mm" name="C_STRAS" x="7mm" y="61.967mm" w="172.6mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.C_STRAS"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.C_STRAS" usage="importOnly"/></field>
+          <field h="5.8mm" name="C_ORT01" x="7mm" y="66.2mm" w="172.6mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.C_ORT01"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.C_ORT01" usage="importOnly"/></field>
+          <field h="5.8mm" name="LANDX50" x="7mm" y="70.433mm" w="172.6mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.LANDX50"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.LANDX50" usage="importOnly"/></field>
+          <field h="5.8mm" name="C_PSTLZ" x="7mm" y="74.667mm" w="172.6mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.C_PSTLZ"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.C_PSTLZ" usage="importOnly"/></field>
+          <field h="5.8mm" name="ADVICE_TEXT" x="7.3mm" y="84.5mm" w="171.3mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>Be advised that your account has been credited as shown below:</text></value><bind match="dataRef" ref="$record.GV_ADVICE_TEXT"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_ADVICE_TEXT" usage="importOnly"/></field>
+          <draw h="5.8mm" name="SIGN_LINES" x="7.3mm" y="272.5mm" w="179.4mm"><ui><textEdit/></ui><value><text>______________           ________________          _______________</text></value><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <draw h="5.8mm" name="SIGN_LABELS" x="7.3mm" y="276.733mm" w="179.4mm"><ui><textEdit/></ui><value><text> Prepared By                Checked By               Approved By</text></value><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <occur max="-1" min="1"/>
+        </pageArea>
+      </pageSet>
+      <subform layout="tb" name="TABLE1" w="171mm">
+        <subform columnWidths="11.7mm 98.3mm 61mm" layout="table" name="HEADER">
+          <subform layout="row" name="HeaderRow">
+            <assist role="TH"/>
+            <draw h="8.467mm" name="H_SLNO" w="11.7mm"><ui><textEdit/></ui><value><text>S/NO</text></value><font size="12pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_DETAILS" w="98.3mm"><ui><textEdit/></ui><value><text>DETAILS</text></value><font size="12pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <field h="8.467mm" name="LV_CURR_DES" w="61mm"><ui><textEdit/></ui><font size="12pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$record.LV_CURR_DES"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.LV_CURR_DES" usage="importOnly"/></field>
+            <bind match="none"/>
+          </subform>
+          <bind match="none"/>
+        </subform>
+        <subform layout="tb" name="GT_ITEMS" w="171mm">
+          <subform layout="tb" name="DATA" w="171mm">
+            <occur max="-1" min="0"/>
+            <bind match="dataRef" ref="$.DATA[*]"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.DATA" usage="importOnly"/>
+            <subform columnWidths="11.7mm 98.3mm 61mm" layout="table" name="ITEM">
+              <subform layout="row" name="Row1">
+                <assist role="TR"/>
+                <field h="4.233mm" name="SLNO" w="11.7mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.SLNO"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.SLNO" usage="importOnly"/></field>
+                <field minH="4.233mm" name="DETAILS" w="98.3mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" lineHeight="3.733mm" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.DETAILS"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.DETAILS" usage="importOnly"/></field>
+                <field h="4.233mm" name="AMOUNT" w="61mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.AMOUNT"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.AMOUNT" usage="importOnly"/></field>
+                <bind match="none"/>
+              </subform>
+              <bind match="none"/>
+            </subform>
+            <subform columnWidths="11.7mm 98.3mm 61mm" layout="table" name="TOTAL">
+              <subform layout="row" name="Row1">
+                <assist role="TR"/>
+                <draw h="4.233mm" name="T_EMPTY" w="11.7mm"><ui><textEdit/></ui><value><text></text></value><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+                <draw h="4.233mm" name="T_LABEL" w="98.3mm"><ui><textEdit/></ui><value><text> TOTAL</text></value><font size="12pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+                <field h="4.233mm" name="TOTAL" w="61mm"><ui><textEdit/></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.TOTAL"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.TOTAL" usage="importOnly"/></field>
+                <bind match="none"/>
+              </subform>
+              <bind match="none"/>
+            </subform>
+          </subform>
+          <bind match="dataRef" ref="$record.GT_ITEMS"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GT_ITEMS" usage="importOnly"/>
+        </subform>
+        <subform columnWidths="171mm" layout="table" name="WORDS">
+          <subform layout="row" name="Row1">
+            <assist role="TR"/>
+            <field minH="4.233mm" name="WORDS_LINE" w="171mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Courier New" weight="bold"/><margin bottomInset="0mm" leftInset="2.54mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="left" lineHeight="3.733mm" vAlign="top"/><border><edge presence="hidden"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><value><text>AMOUNT IN WORDS:</text></value><bind match="dataRef" ref="$record.GV_WORDS_LINE"/><connect connection="YCREDITNOTEFORM_ADT" ref="$.GV_WORDS_LINE" usage="importOnly"/></field>
+            <bind match="none"/>
+          </subform>
+          <bind match="none"/>
+        </subform>
+        <event activity="ready" name="event__ready" ref="$form"><script contentType="application/x-formcalc" runAt="server">if ($record.GV_SHOW_TABLE.value ne "X") then $.presence = "hidden" endif</script></event>
+        <bind match="none"/>
+      </subform>
       <proto/>
       <desc>
          <text name="version">11.0.9.20240701.1.52.2</text>
@@ -73,7 +143,32 @@
 <xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/">
    <xfa:data xfa:dataNode="dataGroup"/>
    <dd:dataDescription xmlns:dd="http://ns.adobe.com/data-description/" dd:name="data">
-      <data dd:dataNode="dataGroup"/>
+      <data>
+         <LV_TITLE/>
+         <LV_PLANT_DES/>
+         <GV_TIN_LINE/>
+         <GV_DOC_NO_LINE/>
+         <GV_DATE_LINE/>
+         <GV_DOC_TITLE/>
+         <C_NAME1/>
+         <C_STRAS/>
+         <C_ORT01/>
+         <LANDX50/>
+         <C_PSTLZ/>
+         <GV_ADVICE_TEXT/>
+         <LV_CURR_DES/>
+         <GV_WORDS_LINE/>
+         <GV_SHOW_TABLE/>
+         <GRAPHIC/>
+         <GT_ITEMS dd:minOccur="0">
+            <DATA dd:maxOccur="-1">
+               <SLNO/>
+               <DETAILS/>
+               <AMOUNT/>
+               <TOTAL/>
+            </DATA>
+         </GT_ITEMS>
+      </data>
    </dd:dataDescription>
 </xfa:datasets>
 <localeSet xmlns="http://www.xfa.org/schema/xfa-locale-set/2.7/">

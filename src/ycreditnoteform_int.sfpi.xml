@@ -61,6 +61,7 @@
       <SFPGDATA><NAME>GV_DATE_LINE</NAME><TYPING>TYPE</TYPING><TYPENAME>STRING</TYPENAME><DEFAULTVAL/><CONSTANT/></SFPGDATA>
       <SFPGDATA><NAME>GV_TIN_LINE</NAME><TYPING>TYPE</TYPING><TYPENAME>STRING</TYPENAME><DEFAULTVAL/><CONSTANT/></SFPGDATA>
       <SFPGDATA><NAME>GV_WORDS_LINE</NAME><TYPING>TYPE</TYPING><TYPENAME>STRING</TYPENAME><DEFAULTVAL/><CONSTANT/></SFPGDATA>
+      <SFPGDATA><NAME>GV_LOGO</NAME><TYPING>TYPE</TYPING><TYPENAME>XSTRING</TYPENAME><DEFAULTVAL/><CONSTANT/></SFPGDATA>
      </GLOBAL_DATA>
      <TYPES>
       <FPCLINE>TYPES: BEGIN OF ty_item,</FPCLINE>
@@ -135,6 +136,7 @@
       <FPPARAMETER>GV_DATE_LINE</FPPARAMETER>
       <FPPARAMETER>GV_TIN_LINE</FPPARAMETER>
       <FPPARAMETER>GV_WORDS_LINE</FPPARAMETER>
+      <FPPARAMETER>GV_LOGO</FPPARAMETER>
      </OUTPUT_PARAMETERS>
      <INITIALIZATION>
       <FPCLINE>" Added Logic to sum header amount and tax amount</FPCLINE>
@@ -362,6 +364,25 @@
       <FPCLINE>" HEADERWINDOW %TEXT1 line 5 and the footer event line %TEXT10</FPCLINE>
       <FPCLINE>gv_tin_line   = |TIN { lv_tinno }|.</FPCLINE>
       <FPCLINE>gv_words_line = COND #( WHEN gv_show_table = abap_true THEN |AMOUNT IN WORDS:{ lv_totwords }.| ).</FPCLINE>
+      <FPCLINE/>
+      <FPCLINE>" ===== BOLT (Window-5): logo of %GRAPHIC1 - the same SE78 graphic as the Smart Form =====================</FPCLINE>
+      <FPCLINE>" GRAPHICS / DANGOTE LOGO / BMAP, colour (BCOL), read at run time as the client form ZSD_IVORY_FORM does;</FPCLINE>
+      <FPCLINE>" a missing graphic prints no logo (as the Smart Form) instead of stopping the output.</FPCLINE>
+      <FPCLINE>cl_ssf_xsf_utilities=&gt;get_bds_graphic_as_bmp(</FPCLINE>
+      <FPCLINE>  EXPORTING</FPCLINE>
+      <FPCLINE>    p_object       = &apos;GRAPHICS&apos;</FPCLINE>
+      <FPCLINE>    p_name         = &apos;DANGOTE LOGO&apos;</FPCLINE>
+      <FPCLINE>    p_id           = &apos;BMAP&apos;</FPCLINE>
+      <FPCLINE>    p_btype        = &apos;BCOL&apos;</FPCLINE>
+      <FPCLINE>  RECEIVING</FPCLINE>
+      <FPCLINE>    p_bmp          = gv_logo</FPCLINE>
+      <FPCLINE>  EXCEPTIONS</FPCLINE>
+      <FPCLINE>    not_found      = 1</FPCLINE>
+      <FPCLINE>    internal_error = 2</FPCLINE>
+      <FPCLINE>    OTHERS         = 3 ).</FPCLINE>
+      <FPCLINE>IF sy-subrc &lt;&gt; 0.</FPCLINE>
+      <FPCLINE>  CLEAR gv_logo.</FPCLINE>
+      <FPCLINE>ENDIF.</FPCLINE>
      </INITIALIZATION>
      <FORMS/>
     </CL_FP_CODING>

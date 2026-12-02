@@ -1,0 +1,132 @@
+{
+ "model": {
+  "lpi": 6,
+  "pitchMm": 4.233,
+  "topInsetMm": 0.5,
+  "characterMm": 2.54
+ },
+ "scalars": {
+  "LV_TITLE": "HEADERWINDOW %TEXT1 line 0",
+  "LV_PLANT_DES": "HEADERWINDOW %TEXT1 line 2",
+  "GV_TIN_LINE": "HEADERWINDOW %TEXT1 line 4",
+  "GV_DOC_NO_LINE": "DATEWINDOW %TEXT2 line 0",
+  "GV_DATE_LINE": "DATEWINDOW %TEXT2 line 1",
+  "GV_DOC_TITLE": "CREDETNOTE %TEXT15 / %TEXT11 line 1",
+  "C_NAME1": "ADDRESSWINDOW %TEXT3 line 1",
+  "C_STRAS": "ADDRESSWINDOW %TEXT3 line 2",
+  "C_ORT01": "ADDRESSWINDOW %TEXT3 line 3",
+  "LANDX50": "ADDRESSWINDOW %TEXT3 line 4",
+  "C_PSTLZ": "ADDRESSWINDOW %TEXT3 line 5",
+  "GV_ADVICE_TEXT": "TEXTWINDOW %TEXT20 line 0",
+  "LV_CURR_DES": "%ROW1 %TEXT7",
+  "GV_WORDS_LINE": "%ROW4 %TEXT10",
+  "GV_SHOW_TABLE": "%TABLE1 condition V_FLAG = Y"
+ },
+ "loop": {
+  "table": "GT_ITEMS",
+  "fields": [
+   "SLNO",
+   "DETAILS",
+   "AMOUNT",
+   "TOTAL"
+  ]
+ },
+ "placed": [
+  {
+   "name": "LOGO",
+   "lineTop": 0,
+   "baseline": null,
+   "font": "graphic"
+  },
+  {
+   "name": "HEADERWINDOW %TEXT1 0",
+   "lineTop": 7.6,
+   "baseline": 11.135,
+   "font": "P2 THDRAFT 20 pt bold"
+  },
+  {
+   "name": "HEADERWINDOW %TEXT1 2",
+   "lineTop": 16.067,
+   "baseline": 19.602,
+   "font": "P2 THDRAFT 20 pt bold"
+  },
+  {
+   "name": "HEADERWINDOW %TEXT1 4",
+   "lineTop": 24.533,
+   "baseline": 28.069,
+   "font": "P5 COURIER 12 pt bold"
+  },
+  {
+   "name": "DATEWINDOW %TEXT2 0",
+   "lineTop": 30.2,
+   "baseline": 33.735,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "DATEWINDOW %TEXT2 1",
+   "lineTop": 34.433,
+   "baseline": 37.969,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "TITLE",
+   "lineTop": 41.933,
+   "baseline": 45.469,
+   "font": "P2+C2 THDRAFT 19 pt bold underlined"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 0",
+   "lineTop": 53,
+   "baseline": 56.535,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 1",
+   "lineTop": 57.233,
+   "baseline": 60.769,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 2",
+   "lineTop": 61.467,
+   "baseline": 65.002,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 3",
+   "lineTop": 65.7,
+   "baseline": 69.235,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 4",
+   "lineTop": 69.933,
+   "baseline": 73.469,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "ADDRESSWINDOW %TEXT3 5",
+   "lineTop": 74.167,
+   "baseline": 77.702,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "TEXTWINDOW %TEXT20 0",
+   "lineTop": 84,
+   "baseline": 87.535,
+   "font": "P1 COURIER 12 pt bold"
+  },
+  {
+   "name": "FOOTERWINDOW %TEXT4 0",
+   "lineTop": 272,
+   "baseline": 275.535,
+   "font": "P5+C1 COURIER 12 pt bold"
+  },
+  {
+   "name": "FOOTERWINDOW %TEXT4 1",
+   "lineTop": 276.233,
+   "baseline": 279.769,
+   "font": "P5+C1 COURIER 12 pt bold"
+  }
+ ]
+}
