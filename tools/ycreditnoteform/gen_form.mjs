@@ -4,7 +4,7 @@
 // Rerun reproduces src/ycreditnoteform_adt.sfpf.xml and src/ycreditnoteform_adt.sfpf.xdp byte for byte:
 //   node tools/ycreditnoteform/gen_form.mjs
 // Sources (nothing typed by hand except the mapping table below, which the generator checks against the export):
-//   - the client's empty, activated form (commit da7851d): everything outside <pageSet> + body and the datasets stays as SAP wrote it;
+//   - the client's empty form (commit fb467eb = their recreated form f0a6e5c): everything outside <pageSet> + body and the datasets stays as SAP wrote it;
 //   - the extract of the legacy export (window positions, text lines, paragraph formats, table line types);
 //   - the SmartStyle YCREDITSTYLE export (fonts, sizes, bold, alignment, indent, 6 LPI);
 //   - the raw export for what the extract drops (line-type cell borders, title box border, the leading blank of the title line).
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FORM = 'YCREDITNOTEFORM_ADT';
-const BASE_COMMIT = 'da7851d'; // client: "Manual activation Done" - empty YCREDITNOTEFORM_ADT, activated in SAP
+const BASE_COMMIT = 'fb467eb'; // client's recreated empty YCREDITNOTEFORM_ADT (f0a6e5c, 2026-12-02 08:54; first baseline da7851d was lost in SAP)
 const extract = JSON.parse(fs.readFileSync(path.join(root, 'docs/legacy_grab/YCREDITNOTEFORM_extract.json'), 'utf8'));
 const styleXml = fs.readFileSync(path.join(root, 'vernasofttechie-ycreditnoteform/style_ycreditstyle.xml'), 'utf8');
 const rawXml = fs.readFileSync(path.join(root, 'vernasofttechie-ycreditnoteform/ycreditnoteform.xml'), 'utf8').replace(/\r?\n/g, '');

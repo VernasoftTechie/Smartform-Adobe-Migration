@@ -2,7 +2,7 @@
 
 Window-5. Drafted 2026-11-23 before the intake; completed 2026-12-02 for version 1, step 2 (Context and layout).
 
-The client answered "proceed with defaults" on 2026-11-23, so version 1 is exactly the legacy design (rulebook 2a). The interface was activated in SAP, and the empty `YCREDITNOTEFORM_ADT` was pushed in `da7851d`.
+The client answered "proceed with defaults" on 2026-11-23, so version 1 is exactly the legacy design (rulebook 2a). The interface was activated in SAP, and the empty `YCREDITNOTEFORM_ADT` was pushed in `da7851d`. That form was lost in SAP after a pull on 2026-12-02; the client recreated it (`f0a6e5c`, copied to this branch as `fb467eb`), and the Context and layout are rebuilt into it.
 
 Sources:
 - `vernasofttechie-ycreditnoteform/ycreditnoteform.xml` (raw export);

@@ -17,8 +17,8 @@ const extract = JSON.parse(fs.readFileSync(path.join(root, 'docs/legacy_grab/YCR
 const raw = fs.readFileSync(path.join(root, 'vernasofttechie-ycreditnoteform/ycreditnoteform.xml'), 'utf8');
 const convMap = fs.readFileSync(path.join(root, 'docs/legacy_grab/YCREDITNOTEFORM_conversion_map.md'), 'utf8');
 const git = (a) => spawnSync('git', ['-C', root, ...a], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).stdout;
-const baseXdp = git(['show', 'da7851d:src/ycreditnoteform_adt.sfpf.xdp']).replace(/\r\n/g, '\n');
-const baseSfpf = git(['show', 'da7851d:src/ycreditnoteform_adt.sfpf.xml']).replace(/\r\n/g, '\n');
+const baseXdp = git(['show', 'fb467eb:src/ycreditnoteform_adt.sfpf.xdp']).replace(/\r\n/g, '\n');
+const baseSfpf = git(['show', 'fb467eb:src/ycreditnoteform_adt.sfpf.xml']).replace(/\r\n/g, '\n');
 
 let fails = 0; let passes = 0; const warns = [];
 const fail = (m) => { fails++; console.log(`FAIL  ${m}`); };
