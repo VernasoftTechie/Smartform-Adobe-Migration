@@ -223,8 +223,9 @@ for (const s of ['______________           ________________          ___________
   const COND = {};
   {
     const stack = [];
-    for (const m of rx.matchAll(/<sf:NODE>|<\/sf:NODE>|<INAME>([^<]*)<\/INAME>|<sf:COND>(.*?)<\/sf:COND>/g)) {
-      if (m[0] === '<sf:NODE>') stack.push({ name: null });
+    // window nodes open with <sf:NODE ID="..."> (found on YFI_BANKTRANSFER, F95): match the tag with or without attributes
+    for (const m of rx.matchAll(/<sf:NODE(?:\s[^>]*)?>|<\/sf:NODE>|<INAME>([^<]*)<\/INAME>|<sf:COND>(.*?)<\/sf:COND>/g)) {
+      if (/^<sf:NODE[\s>]/.test(m[0])) stack.push({ name: null });
       else if (m[0] === '</sf:NODE>') stack.pop();
       else if (m[1] !== undefined) { const t = stack[stack.length - 1]; if (t && !t.name) t.name = m[1]; }
       else if (m[2] !== undefined) {
