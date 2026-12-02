@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T09:55:32.000Z
-WAITING_ON: operator
-NOTE: The error means the INTERFACE in your system is an older version without GV_LOGO. Pull this branch with YCREDITNOTEFORM_INT selected, ACTIVATE YCREDITNOTEFORM_INT first (check that GV_LOGO is in its global data), then activate YCREDITNOTEFORM_ADT and preview.
+STATUS: in_progress
+UPDATED: 2026-12-02T10:08:49.785Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -233,3 +233,6 @@ GV_LOGO has been in the interface on this branch since the layout delivery (it h
 4. **Preview** one ZG2 credit note and one ZL2 debit note. Confirm here, or tell us what differs. Is the logo shown, and in the right place?
 
 If GV_LOGO is still not in the interface after the pull, please send a screenshot of the abapGit pull list (which objects it shows). Then we know whether abapGit sees the interface change.
+
+## 2026-12-02T10:08:49.785Z — Manual activity confirmed
+Client confirmed the manual step is done: I have pulled the interface and adobe form. now working as expected way in GUI, please close the object.
