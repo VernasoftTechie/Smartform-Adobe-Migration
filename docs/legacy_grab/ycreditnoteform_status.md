@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T09:05:49.000Z
-WAITING_ON: operator
-NOTE: Form rebuilt into your recreated YCREDITNOTEFORM_ADT. In abapGit switch to branch vernasofttechie-ycreditnoteform BEFORE pulling, untick every deletion abapGit proposes, activate YCREDITNOTEFORM_INT then YCREDITNOTEFORM_ADT, preview a ZG2 and a ZL2 note.
+STATUS: in_progress
+UPDATED: 2026-12-02T09:17:58.519Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -191,3 +191,6 @@ Thank you for the report and for recreating the form.
 Please do not push from this repository while it is on another ticket's branch. Each ticket's objects belong only on its own branch.
 
 The points to look at in the preview are unchanged (previous entry): logo, fonts, the title box, line positions, several items.
+
+## 2026-12-02T09:17:58.519Z — Manual activity confirmed
+Client confirmed the manual step is done: The GV_logo has not been presented, please check the related field and give me the updated one.
