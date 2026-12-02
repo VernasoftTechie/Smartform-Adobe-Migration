@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-11-25T18:47:01.715Z
-WAITING_ON: operator
-NOTE: Two steps for you: (1) pull this branch in abapGit and activate YCREDITNOTEFORM_INT, (2) create the empty form YCREDITNOTEFORM_ADT, activate, push. Context and layout are done by us.
+STATUS: in_progress
+UPDATED: 2026-12-02T07:45:51.773Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -120,3 +120,6 @@ If you have already pulled, simply pull again and activate. Your two steps in th
 ## 2026-11-25T18:47:01.715Z — Interface corrected before your pull - your two steps are unchanged
 The interface was corrected once more before your pull: the file now contains exactly one types section (it had a second, empty one - SAP would have reported a type as unknown on activation; this happened on another form). Nothing else changed.
 If you have already pulled, simply pull again and activate. Your two steps in the previous entry stay the same.
+
+## 2026-12-02T07:45:51.773Z — Manual activity confirmed
+Client confirmed the manual step is done: Done with the manual steps, Kindly proceed.
