@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: waiting_manual
-UPDATED: 2026-11-25T18:47:17.895Z
-WAITING_ON: operator
-NOTE: Real cause fixed: pull this branch again and activate YFI_BANKTRANSFER_INT; then create the empty form YFI_BANKTRANSFER_ADT, activate, push.
+STATUS: in_progress
+UPDATED: 2026-12-02T07:54:29.078Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -64,3 +64,6 @@ Thank you for trying again - my previous fix did not address the real cause, sor
 2. **SFP**: create the empty form **YFI_BANKTRANSFER_ADT** on YFI_BANKTRANSFER_INT (package ZAB_ADOBE), **activate**, then abapGit **Stage, Commit and Push** it to this branch.
 
 Then choose **I've done this - confirm**, and we build the Context and the layout.
+
+## 2026-12-02T07:54:29.078Z — Manual activity confirmed
+Client confirmed the manual step is done: Manual activities done, Kindly proceed.
