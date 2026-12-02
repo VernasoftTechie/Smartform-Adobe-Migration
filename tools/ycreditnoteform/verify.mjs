@@ -84,11 +84,15 @@ for (const n of nodes) {
 const reach = new Set(); (function walk(id) { reach.add(id); (tree[id] || []).forEach(walk); }('o2'));
 check(nodes.every((n) => reach.has(n.id)), 'Context: every node reachable from CONTEXT through CHILD / SUCCESSOR (no orphan)');
 const top = (tree.o2 || []).map((id) => objs.get(id));
-const scalars = top.filter((o) => o.cls === 'CL_FP_DATA');
+// the graphic node's source field GV_LOGO is a data node of its own right before the graphic node (F99: ZSD_IVORY_FORM LOGO,
+// ZSDAF_V3_SEA001 G_LOGO - both print their run-time logo); it is read by the graphic node, not bound by the layout
+const logoData = top.find((o) => o.cls === 'CL_FP_DATA' && o.name === 'GV_LOGO');
+const scalars = top.filter((o) => o.cls === 'CL_FP_DATA' && o !== logoData);
 const graphic = top.find((o) => o.cls === 'CL_FP_GRAPHIC_CONTENT');
 const loop = top.find((o) => o.cls === 'CL_FP_LOOP');
 check(scalars.every((o) => o.name === o.field && o.gen), 'Context: scalar nodes are flat (NAME = FIELD) and GENERATED = X');
 check(graphic && graphic.name === 'GRAPHIC' && graphic.gfield === 'GV_LOGO' && /<MIME>IMAGE\/BMP<\/MIME>/.test(graphic.body), 'Context: graphic node GRAPHIC -> GV_LOGO, IMAGE/BMP (shape of ZSD_IVORY_FORM)');
+check(logoData && logoData.field === 'GV_LOGO' && logoData.succ === graphic.id && !logoData.gen, 'Context: data node GV_LOGO (the XSTRING) right before the graphic node, as in the client forms whose logo prints (F99)');
 const loopData = loop && objs.get(loop.child);
 const loopFields = loopData ? (tree[loopData.id] || []).map((id) => objs.get(id)) : [];
 check(loop && loop.name === 'GT_ITEMS' && /<TABLE_NAME>GT_ITEMS<\/TABLE_NAME>/.test(loop.body) && /<WORK_AREA>GT_ITEMS</.test(loop.body) && /<WHERE_CONDITION href="#o\d+"\/>/.test(loop.body) && loopData.cls === 'CL_FP_LOOP_DATA' && loopData.name === 'DATA', 'Context: loop GT_ITEMS / DATA with work area and where-condition objects');
@@ -120,6 +124,7 @@ for (const b of binds) {
   const ref = b.e.attrs.ref; const owner = b.anc[b.anc.length - 1];
   const inData = b.anc.some((a) => a.attrs.name === 'DATA' && a.name === 'subform');
   if (ref.startsWith('$record.')) { const n = ref.slice(8); if (!ctxNames.has(n)) fail(`bind ${ref} (${owner.attrs.name}) has no Context node`); else { ok(`bind ${ref}`); boundScalars.add(n); } }
+  else if (ref === '$.GRAPHIC') { check(owner.attrs.name === 'LOGO' && owner.children.some((c) => c.name === 'ui' && c.children.some((u) => u.name === 'imageEdit')), 'logo image field bound $.GRAPHIC (ZSDAF_V3_SEA001 page-area pattern, F99)'); boundScalars.add('GRAPHIC'); }
   else if (ref === '$.DATA[*]') check(owner.attrs.name === 'DATA' && b.anc.some((a) => a.attrs.name === 'GT_ITEMS'), 'row subform DATA bound $.DATA[*] inside GT_ITEMS');
   else if (ref.startsWith('$.') && inData) { const n = ref.slice(2); check(loopFields.some((o) => o.name === n), `row field ${owner.attrs.name} bound ${ref} = loop leaf`); }
   else fail(`unexpected bind ${ref} on ${owner.attrs.name}`);
@@ -132,7 +137,7 @@ if (!fails) ok('every Context node is bound, every bind resolves');
 {
   const dd = xdp.match(/<dd:dataDescription[\s\S]*?<\/dd:dataDescription>/)[0];
   const ddTop = [...dd.matchAll(/^\s{9}<(\w+)/gm)].map((m) => m[1]);
-  check(ddTop.join() === [...scalars.map((s) => s.name), 'GRAPHIC', 'GT_ITEMS'].join(), 'data description: the Context nodes in Context order');
+  check(ddTop.join() === [...scalars.map((s) => s.name), 'GV_LOGO', 'GRAPHIC', 'GT_ITEMS'].join(), 'data description: the Context nodes in Context order (GV_LOGO before GRAPHIC, as ZSD_IVORY_FORM: LOGO, GRAPHIC)');
   const ddRow = [...dd.matchAll(/^\s{15}<(\w+)\/>/gm)].map((m) => m[1]);
   check(ddRow.join() === loopFields.map((o) => o.name).join() && /<GT_ITEMS dd:minOccur="0">\s*<DATA dd:maxOccur="-1">/.test(dd), 'data description: GT_ITEMS / DATA (0..n) with the loop leaves');
 }

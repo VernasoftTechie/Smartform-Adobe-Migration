@@ -189,7 +189,9 @@ w('<medium long="297mm" short="210mm" stock="a4"/>');
   const g = byName('%GRAPHIC1', 'GR').graphic;
   if (g.name !== 'DANGOTE LOGO' || g.id !== 'BMAP' || g.btype !== 'BCOL') throw new Error('graphic changed in the export');
   const L = WIN['%GRAPHIC1'];
-  w(`<field h="${mm(L.h)}" name="LOGO" w="${mm(L.w)}" x="${mm(L.x)}" y="${mm(L.y)}"><ui><imageEdit/></ui><bind match="dataRef" ref="$record.GRAPHIC"/></field>`);
+  // binding as in the client's ZSDAF_V3_SEA001, whose page-area logo prints: `$.<graphic node>` (2026-12-02: `$record.GRAPHIC` without
+  // the GV_LOGO data node showed no logo in the client's preview - F99)
+  w(`<field h="${mm(L.h)}" name="LOGO" w="${mm(L.w)}" x="${mm(L.x)}" y="${mm(L.y)}"><ui><imageEdit/></ui><bind match="dataRef" ref="$.GRAPHIC"/></field>`);
   placed.push({ name: 'LOGO', y: L.y });
 }
 // HEADERWINDOW %TEXT1: company title / blank / plant / blank / TIN line
@@ -322,6 +324,12 @@ function buildContext(xml) {
     const d = newId(); const c = newId(); const o = { xml: data(d, c, f, f, 'o2', null, f) };
     objs.push(o, { xml: cond(c, d) }); tops.push({ id: d, o });
   }
+  { // the XSTRING global as a Context data node right before its graphic node: both client forms whose run-time logo prints have
+    // it (ZSD_IVORY_FORM: LOGO = LOGO, GENERATED blank; ZSDAF_V3_SEA001: G_LOGO = G_LOGO) - F99
+    const d = newId(); const c = newId();
+    const o = { xml: data(d, c, 'GV_LOGO', 'GV_LOGO', 'o2', null, 'GV_LOGO').replace('<GENERATED>X</GENERATED>', '<GENERATED/>') };
+    objs.push(o, { xml: cond(c, d) }); tops.push({ id: d, o });
+  }
   { // graphic content node, shape of ZSD_IVORY_FORM (client form, activated): GRAPHIC_FIELD = the XSTRING global, MIME IMAGE/BMP
     const g = newId(); const c = newId();
     const o = { xml: `${head('CL_FP_GRAPHIC_CONTENT', g, 'GRAPHIC', false, c, 'o2', null, null, 'GRAPHIC')}\n    <CL_FP_GRAPHIC classVersion="1"/>\n    <CL_FP_GRAPHIC_CONTENT classVersion="1">\n     <GRAPHIC_FIELD>GV_LOGO</GRAPHIC_FIELD>\n     <GRAPHIC_MIME>\n      <MIME>IMAGE/BMP</MIME>\n      <MIMEFIELD/>\n     </GRAPHIC_MIME>\n    </CL_FP_GRAPHIC_CONTENT>\n   </cls:CL_FP_GRAPHIC_CONTENT>` };
@@ -353,7 +361,7 @@ let xdp = baseXdp.replace(re, () => body);
 const dd = ['<xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/">', '   <xfa:data xfa:dataNode="dataGroup"/>',
   '   <dd:dataDescription xmlns:dd="http://ns.adobe.com/data-description/" dd:name="data">', '      <data>'];
 for (const f of USED.keys()) dd.push(`         <${f}/>`);
-dd.push('         <GRAPHIC/>', `         <${LOOP.table} dd:minOccur="0">`, '            <DATA dd:maxOccur="-1">');
+dd.push('         <GV_LOGO/>', '         <GRAPHIC/>',`         <${LOOP.table} dd:minOccur="0">`, '            <DATA dd:maxOccur="-1">');
 for (const f of LOOP.fields) dd.push(`               <${f}/>`);
 dd.push('            </DATA>', `         </${LOOP.table}>`, '      </data>', '   </dd:dataDescription>', '</xfa:datasets>');
 if (!/<xfa:datasets[\s\S]*?<\/xfa:datasets>/.test(xdp)) throw new Error('baseline has no datasets packet');
