@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T09:06:27.000Z
-WAITING_ON: operator
-NOTE: Two answers needed: did YFI_BANKTRANSFER_ADT activate, and does the preview match the old letter? Please pull from THIS branch (switch the abapGit branch first) and untick every deletion abapGit proposes.
+STATUS: in_progress
+UPDATED: 2026-12-02T09:13:01.976Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -130,3 +130,6 @@ We received the commit "Changes has been done, proceed it." (f0a6e5c), but this 
 3. Push to this branch only bank transfer objects.
 
 The points to look at in the preview are unchanged (previous entry): fonts, line positions, the watermark, large amounts, long names.
+
+## 2026-12-02T09:13:01.976Z — Manual activity confirmed
+Client confirmed the manual step is done: The YFI_BANKTRANSFER_ADT Interface and the form also have working as expected way, please close it.
