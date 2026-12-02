@@ -29,7 +29,10 @@ const IMPORTS = ioPars.filter((p) => !TABLES.includes(p.name));
 
 const PROGRAMS = [
   { prog: 'YRLB_INVOICE', file: 'driver_YRLB_INVOICE.txt', kind: 'print', from: 'gv_flag_initial' },
-  { prog: 'ZINVOICE', file: 'driver_ZINVOICE.txt', kind: 'pdf' },
+  // ZINVOICE removed 2026-12-02 (F102): it is not a working program - the body of the OData method INVOICESET_CREATE_ENTITY
+  // pasted into a report (METHOD line commented out, uses ER_ENTITY / IO_DATA_PROVIDER), so it never compiles ("Field ER_ENTITY
+  // is unknown", line 22, legacy code). The real code is the method of the OData class (ZCL_ZRLB_INVOICE_PROJE_DPC_EXT, named in
+  // YRLB_INVOICE); its change needs that class's source from the client.
   { prog: 'ZJ_INVOICE1', file: 'driver_ZJ_INVOICE1.txt', kind: 'print' },
   { prog: 'ZSDI_INV_EXPORT', file: 'driver_ZSDI_INV_EXPORT.txt', kind: 'pdf' },
 ];

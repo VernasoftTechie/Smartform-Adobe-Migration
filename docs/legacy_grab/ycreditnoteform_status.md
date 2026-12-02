@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T11:33:59.153Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T11:38:01.000Z
+WAITING_ON: operator
+NOTE: ZINVOICE: do not activate our file - undo it in SE38 (the error is in ZINVOICE's original code, which never compiled). Apply the other three programs. And please send us the class with method INVOICESET_CREATE_ENTITY (probably ZCL_ZRLB_INVOICE_PROJE_DPC_EXT).
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -352,3 +352,25 @@ ZSDI_INV_EXPORT is an include: after activating it, also activate the program(s)
 Client confirmed the manual step is done: Now I'm Facing an Issues Er_entity has not been found in the report level, please find and give me the updated code, please prefer the attached image.
 
 Attached: Screenshot 2026-12-02 164013.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796211233696/`)
+
+## 2026-12-02T11:38:01.000Z — The ER_ENTITY error: ZINVOICE is not a real print program - please undo it; the other three stay
+Thank you for the screenshot. The error *Field "ER_ENTITY" is unknown* is in **line 22 of ZINVOICE**:
+
+    DATA: ls_entity LIKE er_entity.
+
+That line is in ZINVOICE's **original** code. Our change did not add or touch it.
+
+**Why the error appears.** ZINVOICE is a **copy of an OData method pasted into a report**:
+- Line 8 of the original is the commented-out `*  METHOD invoiceset_create_entity.`
+- The code uses the method's own parameters, **ER_ENTITY** and **IO_DATA_PROVIDER**, which exist only inside that method.
+
+So ZINVOICE could never be activated: the same error appears with the original source. It is a scratch copy, not a program anyone prints from. We should not have included it; we are sorry for the extra step.
+
+**Please do**
+1. **ZINVOICE:** do not activate our version. In SE38, open ZINVOICE and use **Utilities → Versions → Version Management** to go back to the previous version, or simply delete the inactive version. We have removed ZINVOICE from the branch.
+2. **Apply and activate the other three** (unchanged, links in the previous entry): **YRLB_INVOICE**, **ZJ_INVOICE1**, **ZSDI_INV_EXPORT**. ZSDI_INV_EXPORT is an include, so also activate the program(s) that include it.
+3. Confirm here, or send the exact error with the program name.
+
+**The real e-mail process behind ZINVOICE** is the OData method **INVOICESET_CREATE_ENTITY**. YRLB_INVOICE's comments name its class: **ZCL_ZRLB_INVOICE_PROJE_DPC_EXT** (it exchanges data with YRLB_INVOICE through memory ID ZDMS_INV). If that method also e-mails credit notes with YCREDITNOTEFORM, it needs the same change.
+- **Please send us the source of that method**, or of the whole class: SE24 → the class → method INVOICESET_CREATE_ENTITY → copy the source into a text file and attach it here.
+- Or reply "not used" if credit notes are not sent through it.
