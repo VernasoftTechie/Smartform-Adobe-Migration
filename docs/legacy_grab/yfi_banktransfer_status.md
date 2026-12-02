@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T10:22:06.000Z
-WAITING_ON: operator
-NOTE: Driver change ready: report YFI_BANKTRANSFER (T-code ZBANKADVICE) now prints with the Adobe form. Apply docs/driver_change/YFI_BANKTRANSFER.abap in SE38 (or the .diff), activate, and tell us the result.
+STATUS: in_progress
+UPDATED: 2026-12-02T10:27:40.408Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -164,3 +164,6 @@ The Adobe form is complete, but the print program **YFI_BANKTRANSFER** (T-code Z
 **Please note**
 - **LV_KTEXT is not passed to the Adobe form.** The Smart Form call passes LV_KTEXT (profit centre text), but the form has no such parameter: the Smart Form export we migrated has none either, and the form prints nothing from it. If your Smart Form in the system does print it, tell us and we add it.
 - **First activation.** This is the first activation of the change in your system. The check for "a spool request was created" uses the field SPOOLIDS of the Adobe job result. If SAP reports it unknown, send the message and we adjust it right away.
+
+## 2026-12-02T10:27:40.408Z — Manual activity confirmed
+Client confirmed the manual step is done: Consider ALL by putting the swap condition with TVARVC mode.
