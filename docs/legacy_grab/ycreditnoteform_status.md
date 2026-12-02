@@ -271,3 +271,28 @@ Note: ZSDSN_RLB_INVOICE now calls ZSDSN_CRNOTE_SF, not YCREDITNOTEFORM.
 **What you will receive** (as for the bank transfer):
 - for each program, the complete changed source and a diff, to apply in SE38 / ADT;
 - the Smart Form call stays; the STVARV selection option **ZAB_ADOBE_SF_FALLBACK** with value **YCREDITNOTEFORM** switches back to the Smart Form.
+
+
+## 2026-12-02T10:23:14.000Z — Answer to your concern: the driver (print) programs of YCREDITNOTEFORM
+You asked for the driver programs of the Smart Form YCREDITNOTEFORM. Here are the details, taken from the programs in your system.
+
+**Programs that call YCREDITNOTEFORM**
+
+| Program | How it is started | When it prints YCREDITNOTEFORM |
+|---|---|---|
+| **YRLB_INVOICE** (DCP Invoice) | output processing: FORM **ENTRY** is called by the billing output (VF02 / VF03 → Output, or VF31) | billing type **ZG2** (credit note) or **ZL2** (debit note), V_FLAG = 'Y' |
+| **ZINVOICE** | output processing: FORM ENTRY, also reads the S/4 output-management entry data (`read_entry_data`) | same: ZG2 / ZL2 |
+| **ZSDI_INV_EXPORT** (include) | used inside the invoice print (export invoices), FORM ENTRY | same: ZG2 / ZL2 |
+| **ZJ_INVOICE1** | **standalone report**: selection-screen parameter **P_BILL** (billing document number) | same: ZG2 / ZL2 |
+| ZTEST_1, ZTEST_INVOICE | test copies | same |
+
+All of them:
+- read the billing document (VBRK / VBRP);
+- for billing type ZF2 / ZF8 print the invoice form;
+- for **ZG2 / ZL2** call YCREDITNOTEFORM, with the customer address, the billing number and type, the currency, the item table (IT_VBRP) and V_FLAG = 'Y'.
+
+ZSDSN_RLB_INVOICE no longer calls YCREDITNOTEFORM: it calls ZSDSN_CRNOTE_SF.
+
+**How to see which program your users run.** In VF03, open a credit note (ZG2), then Goto → Header → Output, and look at the output type. In NACE (application V3), that output type shows its program and form. Or run ZJ_INVOICE1 directly with a ZG2 billing number.
+
+**Next step (see the previous entry).** These programs still call the Smart Form. We prepare the change that makes them call YCREDITNOTEFORM_ADT, with the Smart Form kept behind a switch. Please tell us which program you use, or reply "all" (YRLB_INVOICE, ZINVOICE, ZJ_INVOICE1, ZSDI_INV_EXPORT).
