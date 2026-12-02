@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T10:08:49.785Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: completed
+UPDATED: 2026-12-02T10:09:23.000Z
+WAITING_ON: 
+NOTE: Closed on your confirmation that the interface and the form work as expected. Raise a concern any time if you need a follow-up change.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -236,3 +236,14 @@ If GV_LOGO is still not in the interface after the pull, please send a screensho
 
 ## 2026-12-02T10:08:49.785Z — Manual activity confirmed
 Client confirmed the manual step is done: I have pulled the interface and adobe form. now working as expected way in GUI, please close the object.
+
+## 2026-12-02T10:09:23.000Z — Completed
+Thank you for confirming that YCREDITNOTEFORM_INT and YCREDITNOTEFORM_ADT now work as expected in your system, including the logo. The migration of YCREDITNOTEFORM is closed.
+
+**What you have:** version 1, exactly the legacy design:
+- **the letterhead:** the Dangote logo read from SE78 at print time, the company title, plant and TIN;
+- **the document details:** CN NO / DN NO with the date, the CREDIT NOTE / DEBIT NOTE box, the address and the advice sentence;
+- **the item table:** each item line followed by its TOTAL line, then the amount in words;
+- **the footer:** the signature lines.
+
+**If you notice anything later** (fonts, positions, several items, the French variant), raise it here and we will do a follow-up version.
