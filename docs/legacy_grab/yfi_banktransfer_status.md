@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
 STATUS: waiting_manual
-UPDATED: 2026-12-02T08:20:54.000Z
+UPDATED: 2026-12-02T09:06:27.000Z
 WAITING_ON: operator
-NOTE: The complete form is ready. One step for you: pull this branch in abapGit, activate YFI_BANKTRANSFER_ADT, preview a bank transfer letter (ideally one with 2 or more beneficiaries, and one reprint), and tell us what you see.
+NOTE: Two answers needed: did YFI_BANKTRANSFER_ADT activate, and does the preview match the old letter? Please pull from THIS branch (switch the abapGit branch first) and untick every deletion abapGit proposes.
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -113,3 +113,20 @@ Two checks could not run, because there is no wizard form and no printout of thi
 5. **Long names.** Long beneficiary or bank names wrap inside their cell, and the row grows.
 
 If anything differs, a printout (PDF) of the same letter from the old Smart Form lets us match it exactly in the next version.
+
+
+## 2026-12-02T09:06:27.000Z — Two answers needed for the bank transfer form, and a note on your last push
+We received the commit "Changes has been done, proceed it." (f0a6e5c), but this ticket has no confirmation or result yet. That commit contained only the **credit note** form files (YCREDITNOTEFORM_ADT), not the bank transfer form.
+
+**Please answer here (Bolt):**
+1. **Did YFI_BANKTRANSFER_ADT activate?** If SAP or abapGit reported an error, send the exact message.
+2. **Does the preview match the old letter?** Preview one transfer letter with 2 or more beneficiaries, and if possible one reprint. Confirm, or tell us what differs (a screenshot helps).
+
+**About the credit note files.** They were pushed here by mistake. We moved them to the credit note branch (vernasofttechie-ycreditnoteform) and removed them from this branch, so a later pull of this branch cannot overwrite your credit note form. Nothing of the bank transfer form changed: it is the version from our previous entry.
+
+**How to pull safely** (all migration branches share the SAP package ZAB_ADOBE):
+1. **abapGit**: check the branch shown at the top of the ZAB_ADOBE repository. If it is not **vernasofttechie-yfi_banktransfer**, switch to it first (Branch > Switch).
+2. **Pull.** If abapGit lists objects to **delete** (for example YCREDITNOTEFORM_*, YFI_CHEQUEVOUCHER_*, YMMSLGRNNOTE_*, ZCUST_RCP_FORM_*), **untick them all**. Only YFI_BANKTRANSFER_* objects belong to this branch.
+3. Push to this branch only bank transfer objects.
+
+The points to look at in the preview are unchanged (previous entry): fonts, line positions, the watermark, large amounts, long names.
