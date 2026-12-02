@@ -4,12 +4,67 @@
    <?formServer defaultPDFRenderFormat acrobat10.0dynamic?>
    <subform layout="tb" locale="en_IN" name="data" restoreState="auto">
       <pageSet>
-         <pageArea id="Page1" name="Page1">
-            <contentArea h="10.5in" w="8in" x="0.25in" y="0.25in"/>
-            <medium long="11in" short="8.5in" stock="letter"/>
-            <?templateDesigner expand 1?></pageArea>
-         <?templateDesigner expand 1?></pageSet>
-      <subform h="10.5in" w="8in"/>
+        <pageArea id="Page1" name="Page1">
+          <contentArea h="164.5mm" name="MAIN" w="199.5mm" x="7.7mm" y="125.8mm"/>
+          <medium long="297mm" short="210mm" stock="a4"/>
+          <field h="37mm" name="WATERMARK" x="9mm" y="120.5mm" w="196mm"><ui><textEdit/></ui><font size="70pt" typeface="Courier New" weight="bold"><fill><color value="212,212,212"/></fill></font><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><value><text>Re-Printed</text></value><bind match="dataRef" ref="$record.GV_WATERMARK_TXT"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GV_WATERMARK_TXT" usage="importOnly"/></field>
+          <field h="4.9mm" name="DATE_TXT" x="6.3mm" y="40.933mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>December 2, 2026</text></value><bind match="dataRef" ref="$record.GV_DATE_TXT"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GV_DATE_TXT" usage="importOnly"/></field>
+          <draw h="4.9mm" name="MD_LINE" x="6.3mm" y="49.4mm" w="84.8mm"><ui><textEdit/></ui><value><text>The Managing Director</text></value><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <field h="4.9mm" name="IS_BNKA_BANKA" x="6.3mm" y="53.633mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.IS_BNKA_BANKA"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.IS_BNKA_BANKA" usage="importOnly"/></field>
+          <field h="4.9mm" name="IS_BNKA_BRNCH" x="6.3mm" y="57.867mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.IS_BNKA_BRNCH"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.IS_BNKA_BRNCH" usage="importOnly"/></field>
+          <field h="4.9mm" name="IS_BNKA_STRAS" x="6.3mm" y="62.1mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.IS_BNKA_STRAS"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.IS_BNKA_STRAS" usage="importOnly"/></field>
+          <field h="4.9mm" name="IS_BNKA_ORT01" x="6.3mm" y="66.333mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.IS_BNKA_ORT01"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.IS_BNKA_ORT01" usage="importOnly"/></field>
+          <field h="4.9mm" name="IS_BNKA_PROVZ" x="6.3mm" y="70.567mm" w="84.8mm"><ui><textEdit/></ui><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><bind match="dataRef" ref="$record.IS_BNKA_PROVZ"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.IS_BNKA_PROVZ" usage="importOnly"/></field>
+          <draw h="4.9mm" name="ATTENTION" x="7.3mm" y="82mm" w="85mm"><ui><textEdit/></ui><value><exData contentType="text/html"><body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="font-family:Arial;font-size:11pt;font-weight:bold;text-decoration:underline"><span style="font-family:Arial;font-size:11pt;font-weight:bold;text-decoration:underline">Attention:</span><span style="font-family:'Times New Roman';font-size:14pt;font-weight:normal;text-decoration:none;xfa-spacerun:yes"> </span><span style="font-family:Arial;font-size:11pt;font-weight:bold;text-decoration:none">Branch Manager</span></p></body></exData></value><font size="11pt" typeface="Arial" weight="bold" underline="1"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <draw h="4.9mm" name="DEAR_SIR" x="7.3mm" y="90.467mm" w="85mm"><ui><textEdit/></ui><value><text>Dear Sir</text></value><font size="11pt" typeface="Arial"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <draw h="4.9mm" name="FUND_TRANSFER" x="7mm" y="99.7mm" w="191.5mm"><ui><textEdit/></ui><value><text>Fund Transfer</text></value><font size="11pt" typeface="Arial" weight="bold"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <field h="14.233mm" name="BODY_TXT" x="7mm" y="108.167mm" w="191.5mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="11pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="3mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" lineHeight="4.233mm" vAlign="top"/><value><text>Kindly use this letter as an authority to debit our ...</text></value><bind match="dataRef" ref="$record.GV_BODY_TXT"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GV_BODY_TXT" usage="importOnly"/></field>
+          <occur max="-1" min="1"/>
+        </pageArea>
+      </pageSet>
+      <subform layout="tb" name="TABLE1" w="199.5mm">
+        <margin bottomInset="0mm" leftInset="0.3mm" rightInset="0mm" topInset="0mm"/>
+        <subform columnWidths="12.7mm 27.6mm 32.6mm 21.8mm 25mm 22.5mm 22.6mm 24.9mm" layout="table" name="XFER">
+          <subform layout="row" name="HeaderRow">
+            <assist role="TH"/>
+            <draw h="8.467mm" name="H_SLNO" w="12.7mm"><ui><textEdit/></ui><value><text>S.NO</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_REF" w="27.6mm"><ui><textEdit/></ui><value><text>REF</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_BENEF" w="32.6mm"><ui><textEdit/></ui><value><text>Beneficiary(ies)</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_BANK" w="21.8mm"><ui><textEdit/></ui><value><text>Bank</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_BRANCH" w="25mm"><ui><textEdit/></ui><value><text>Branch</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_SORT" w="22.5mm"><ui><textEdit/></ui><value><text>Sort Code</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <draw h="8.467mm" name="H_ACCOUNT" w="22.6mm"><ui><textEdit/></ui><value><text>Account No.</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border></draw>
+            <field h="8.467mm" name="H_AMOUNT" w="24.9mm"><ui><textEdit/></ui><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.5mm"/><para hAlign="center" vAlign="top"/><caption placement="top" reserve="4.233mm"><value><text>Amount</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><para hAlign="center" vAlign="top"/></caption><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><value><text>[NGN]</text></value><bind match="dataRef" ref="$record.GV_CURR_TXT"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GV_CURR_TXT" usage="importOnly"/></field>
+            <occur max="-1"/>
+            <bind match="none"/>
+          </subform>
+          <subform layout="row" name="DATA">
+            <assist role="TR"/>
+            <field minH="4.233mm" name="SLNO" w="12.7mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.SLNO"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.SLNO" usage="importOnly"/></field>
+            <field minH="4.233mm" name="REF" w="27.6mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.REF"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.REF" usage="importOnly"/></field>
+            <field minH="4.233mm" name="BENEFICIARY" w="32.6mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.BENEFICIARY"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.BENEFICIARY" usage="importOnly"/></field>
+            <field minH="4.233mm" name="BANKA" w="21.8mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.BANKA"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.BANKA" usage="importOnly"/></field>
+            <field minH="4.233mm" name="BRNCH" w="25mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.BRNCH"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.BRNCH" usage="importOnly"/></field>
+            <field minH="4.233mm" name="BANKL" w="22.5mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.BANKL"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.BANKL" usage="importOnly"/></field>
+            <field minH="4.233mm" name="BANKN" w="22.6mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="center" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.BANKN"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.BANKN" usage="importOnly"/></field>
+            <field minH="4.233mm" name="WRBTR" w="24.9mm"><ui><textEdit multiLine="1"><border presence="hidden"/><margin/></textEdit></ui><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0.247mm"/><para hAlign="right" lineHeight="3.986mm" vAlign="top"/><border><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/><edge thickness="0.75pt"/></border><bind match="dataRef" ref="$.WRBTR"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.WRBTR" usage="importOnly"/></field>
+            <occur max="-1" min="0"/>
+            <bind match="dataRef" ref="$.DATA[*]"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.DATA" usage="importOnly"/>
+          </subform>
+          <overflow leader="HeaderRow"/>
+          <bind match="dataRef" ref="$record.GT_XFER_ROWS"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GT_XFER_ROWS" usage="importOnly"/>
+        </subform>
+        <subform h="46.567mm" layout="position" name="CLOSING" w="189.7mm">
+          <keep intact="contentArea"/>
+          <draw h="5.3mm" name="URGENT" x="0mm" y="4.48mm" w="92.2mm"><ui><textEdit/></ui><value><text>Please treat as VERY URGENT.</text></value><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <draw h="5.3mm" name="YOURS" x="0mm" y="12.947mm" w="92.2mm"><ui><textEdit/></ui><value><text>Yours  faithfully</text></value><font size="12pt" typeface="Times New Roman"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <field h="4.9mm" name="NAME1_TXT" x="0mm" y="17.433mm" w="92.2mm"><ui><textEdit/></ui><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/><value><text>DANGOTE CEMENT PLC</text></value><bind match="dataRef" ref="$record.GV_NAME1_TXT"/><connect connection="YFI_BANKTRANSFER_ADT" ref="$.GV_NAME1_TXT" usage="importOnly"/></field>
+          <draw h="4.9mm" name="SIGNATORY_1" x="0mm" y="38.6mm" w="92.2mm"><ui><textEdit/></ui><value><text>AUTHORISED SIGNATORY</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="0mm" topInset="0mm"/><para hAlign="left" vAlign="top"/></draw>
+          <draw h="4.9mm" name="SIGNATORY_2" x="92.2mm" y="42.833mm" w="97.5mm"><ui><textEdit/></ui><value><text>AUTHORISED SIGNATORY</text></value><font size="11pt" typeface="Times New Roman" weight="bold"/><margin bottomInset="0mm" leftInset="0mm" rightInset="15mm" topInset="0mm"/><para hAlign="right" vAlign="top"/></draw>
+          <bind match="none"/>
+        </subform>
+        <bind match="none"/>
+      </subform>
       <proto/>
       <desc>
          <text name="version">11.0.9.20240701.1.52.2</text>
@@ -73,7 +128,30 @@
 <xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/">
    <xfa:data xfa:dataNode="dataGroup"/>
    <dd:dataDescription xmlns:dd="http://ns.adobe.com/data-description/" dd:name="data">
-      <data dd:dataNode="dataGroup"/>
+      <data>
+         <GV_WATERMARK_TXT/>
+         <GV_DATE_TXT/>
+         <IS_BNKA_BANKA/>
+         <IS_BNKA_BRNCH/>
+         <IS_BNKA_STRAS/>
+         <IS_BNKA_ORT01/>
+         <IS_BNKA_PROVZ/>
+         <GV_BODY_TXT/>
+         <GV_CURR_TXT/>
+         <GV_NAME1_TXT/>
+         <GT_XFER_ROWS dd:minOccur="0">
+            <DATA dd:maxOccur="-1">
+               <SLNO/>
+               <REF/>
+               <BENEFICIARY/>
+               <BANKA/>
+               <BRNCH/>
+               <BANKL/>
+               <BANKN/>
+               <WRBTR/>
+            </DATA>
+         </GT_XFER_ROWS>
+      </data>
    </dd:dataDescription>
 </xfa:datasets>
 <localeSet xmlns="http://www.xfa.org/schema/xfa-locale-set/2.7/">

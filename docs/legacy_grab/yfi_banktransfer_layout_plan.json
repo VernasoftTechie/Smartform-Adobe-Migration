@@ -1,0 +1,138 @@
+{
+ "model": {
+  "lpi": 6,
+  "pitchMm": 4.233,
+  "baselineMm": 3.282,
+  "standardParagraph": "YFI_BANKTRANSFER1/P1 TIMES 11 pt",
+  "tableLeftMm": 0.3
+ },
+ "scalars": {
+  "GV_WATERMARK_TXT": {
+   "where": "WATERMARK %TEXT17",
+   "field": "GV_WATERMARK_TXT"
+  },
+  "GV_DATE_TXT": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 1",
+   "field": "GV_DATE_TXT"
+  },
+  "IS_BNKA_BANKA": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 4",
+   "field": "IS_BNKA-BANKA"
+  },
+  "IS_BNKA_BRNCH": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 5",
+   "field": "IS_BNKA-BRNCH"
+  },
+  "IS_BNKA_STRAS": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 6",
+   "field": "IS_BNKA-STRAS"
+  },
+  "IS_BNKA_ORT01": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 7",
+   "field": "IS_BNKA-ORT01"
+  },
+  "IS_BNKA_PROVZ": {
+   "where": "BANK_ADDRESS BANK_ADDRESS line 8",
+   "field": "IS_BNKA-PROVZ"
+  },
+  "GV_BODY_TXT": {
+   "where": "LETER_BODY LETTER_BODY lines 2-4",
+   "field": "GV_BODY_TXT"
+  },
+  "GV_CURR_TXT": {
+   "where": "%ROW1 %TEXT7 line 1",
+   "field": "GV_CURR_TXT"
+  },
+  "GV_NAME1_TXT": {
+   "where": "%ROW3 %TEXT18 line 4",
+   "field": "GV_NAME1_TXT"
+  }
+ },
+ "loop": {
+  "table": "GT_XFER_ROWS",
+  "fields": [
+   "SLNO",
+   "REF",
+   "BENEFICIARY",
+   "BANKA",
+   "BRNCH",
+   "BANKL",
+   "BANKN",
+   "WRBTR"
+  ]
+ },
+ "placed": [
+  {
+   "name": "WATERMARK",
+   "lineTop": 120.5,
+   "baseline": 138.706,
+   "font": "YFI_BANKTRANSFER/P8 COURIER 70 pt bold"
+  },
+  {
+   "name": "DATE_TXT",
+   "lineTop": 40.433,
+   "baseline": 43.716,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "MD_LINE",
+   "lineTop": 48.9,
+   "baseline": 52.182,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "IS_BNKA_BANKA",
+   "lineTop": 53.133,
+   "baseline": 56.416,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "IS_BNKA_BRNCH",
+   "lineTop": 57.367,
+   "baseline": 60.649,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "IS_BNKA_STRAS",
+   "lineTop": 61.6,
+   "baseline": 64.882,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "IS_BNKA_ORT01",
+   "lineTop": 65.833,
+   "baseline": 69.116,
+   "font": "YFI_BANKTRANSFER1/P5+C2+C2 HELVE 11 pt"
+  },
+  {
+   "name": "IS_BNKA_PROVZ",
+   "lineTop": 70.067,
+   "baseline": 73.349,
+   "font": "YFI_BANKTRANSFER1/P5+C2 HELVE 11 pt"
+  },
+  {
+   "name": "ATTENTION",
+   "lineTop": 81.5,
+   "baseline": 84.782,
+   "font": "YFI_BANKTRANSFER1/P5+C4+C3 HELVE 11 pt bold underlined"
+  },
+  {
+   "name": "DEAR_SIR",
+   "lineTop": 89.967,
+   "baseline": 93.249,
+   "font": "YFI_BANKTRANSFER1/P1+C2 HELVE 11 pt"
+  },
+  {
+   "name": "FUND_TRANSFER",
+   "lineTop": 99.2,
+   "baseline": 102.482,
+   "font": "YFI_BANKTRANSFER1/P5+C2+C3 HELVE 11 pt bold"
+  },
+  {
+   "name": "BODY_TXT",
+   "lineTop": 107.667,
+   "baseline": 110.949,
+   "font": "YFI_BANKTRANSFER1/P1 TIMES 11 pt"
+  }
+ ]
+}
