@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T12:47:58.000Z
-WAITING_ON: operator
-NOTE: ZSDI_INV_EXPORT needs no change (no program includes it) - please restore its original version. Only YRLB_INVOICE and ZJ_INVOICE1 remain: activate both and confirm, or send the error.
+STATUS: in_progress
+UPDATED: 2026-12-02T14:12:45.909Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -439,3 +439,6 @@ An include checked on its own does not know its main program's declarations and 
 | ZINVOICE | not changed: a pasted copy of an OData method, never compiled |
 | INVOICESET_CREATE_ENTITY | not changed: no form; it e-mails invoices only, through YRLB_INVOICE |
 | ZSDI_INV_EXPORT | not changed: an include that no program uses |
+
+## 2026-12-02T14:12:45.909Z — Manual activity confirmed
+Client confirmed the manual step is done: Overall Changes has been completed and activated, please do the next activation.
