@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T11:38:01.000Z
-WAITING_ON: operator
-NOTE: ZINVOICE: do not activate our file - undo it in SE38 (the error is in ZINVOICE's original code, which never compiled). Apply the other three programs. And please send us the class with method INVOICESET_CREATE_ENTITY (probably ZCL_ZRLB_INVOICE_PROJE_DPC_EXT).
+STATUS: in_progress
+UPDATED: 2026-12-02T12:09:54.860Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -374,3 +374,10 @@ So ZINVOICE could never be activated: the same error appears with the original s
 **The real e-mail process behind ZINVOICE** is the OData method **INVOICESET_CREATE_ENTITY**. YRLB_INVOICE's comments name its class: **ZCL_ZRLB_INVOICE_PROJE_DPC_EXT** (it exchanges data with YRLB_INVOICE through memory ID ZDMS_INV). If that method also e-mails credit notes with YCREDITNOTEFORM, it needs the same change.
 - **Please send us the source of that method**, or of the whole class: SE24 → the class → method INVOICESET_CREATE_ENTITY → copy the source into a text file and attach it here.
 - Or reply "not used" if credit notes are not sent through it.
+
+## 2026-12-02T12:09:54.860Z — Manual activity confirmed
+Client confirmed the manual step is done: https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/ZINVOICE.abap
+I'm not getting any Code for zinvoice report in web level 404 and I'll share the INVOICESET_CREATE_ENTITY method code in note pad 
+please correct and give the correct code..
+
+Attached: METHOD invoiceset_create_entity..txt (pushed to `vernasofttechie-ycreditnoteform/concerns/1796213390168/`)
