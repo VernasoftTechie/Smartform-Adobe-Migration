@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T14:12:45.909Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: completed
+UPDATED: 2026-12-02T14:57:50.000Z
+WAITING_ON: 
+NOTE: Closed: form, interface and the print programs YRLB_INVOICE + ZJ_INVOICE1 are active. Next activations: YFI_CHEQUEVOUCHER, YMMSLGRNNOTE, ZCUST_RCP_FORM (see their tickets). Raise a concern any time.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -442,3 +442,27 @@ An include checked on its own does not know its main program's declarations and 
 
 ## 2026-12-02T14:12:45.909Z — Manual activity confirmed
 Client confirmed the manual step is done: Overall Changes has been completed and activated, please do the next activation.
+
+## 2026-12-02T14:57:50.000Z — Completed: form and print programs active - your next activations
+Thank you for confirming that everything is activated. The credit note migration is complete:
+
+| Object | State |
+|---|---|
+| YCREDITNOTEFORM_INT / YCREDITNOTEFORM_ADT | active, preview confirmed (incl. logo) |
+| YRLB_INVOICE (print path) | active: prints the Adobe form |
+| ZJ_INVOICE1 | active: prints the Adobe form |
+| ZINVOICE, ZSDI_INV_EXPORT, INVOICESET_CREATE_ENTITY | no change needed (not used for credit notes) |
+
+**Switching back** to the old Smart Form at any time: in STVARV, add the selection option **ZAB_ADOBE_SF_FALLBACK** with the value **YCREDITNOTEFORM**. Remove the entry to use the Adobe form again.
+
+If you want **test steps** (which program, which documents, what to compare), ask here and we send them.
+
+**Your next activations** are on three forms. Each has its interface ready on its own branch and waits for the same two steps from you:
+
+| Form | Branch | Your two steps |
+|---|---|---|
+| **YFI_CHEQUEVOUCHER** | vernasofttechie-yfi_chequevoucher | 1. switch abapGit to the branch, pull, **activate YFI_CHEQUEVOUCHER_INT** (untick any deletions); 2. in SFP create the empty **YFI_CHEQUEVOUCHER_ADT**, activate, **push** it, confirm on that ticket |
+| **YMMSLGRNNOTE** (GRN) | vernasofttechie-ymmslgrnnote | the same for **YMMSLGRNNOTE_INT** / **YMMSLGRNNOTE_ADT** |
+| **ZCUST_RCP_FORM** (payment receipt) | vernasofttechie-zcust_rcp_form | the same for **ZCUST_RCP_FORM_INT** / **ZCUST_RCP_FORM_ADT** |
+
+As soon as you confirm on a ticket, we build its Context, layout and print program change.
