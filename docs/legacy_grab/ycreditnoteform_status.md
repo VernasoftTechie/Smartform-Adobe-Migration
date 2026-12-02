@@ -1,9 +1,9 @@
 # Migration Status — YCREDITNOTEFORM
 
-STATUS: in_progress
-UPDATED: 2026-12-02T12:28:57.621Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-02T12:47:58.000Z
+WAITING_ON: operator
+NOTE: ZSDI_INV_EXPORT needs no change (no program includes it) - please restore its original version. Only YRLB_INVOICE and ZJ_INVOICE1 remain: activate both and confirm, or send the error.
 STOP: none
 CLAIMED_BY: Window-5
 
@@ -409,3 +409,33 @@ Client confirmed the manual step is done: I have faced an issue in that ZSDI_INV
 Please find image and give correct code or no needed, give the reason and the solutions.
 
 Attached: Screenshot 2026-12-02 175246.png (pushed to `vernasofttechie-ycreditnoteform/concerns/1796214528320/`)
+
+## 2026-12-02T12:47:58.000Z — ZSDI_INV_EXPORT: no change needed - it is not used by any program
+Thank you for the screenshot. The first message is the answer:
+
+    No main program for include ZSDI_INV_EXPORT found
+
+**Reason.** ZSDI_INV_EXPORT is an **include**, and **no program includes it**. In every program that mentions it, the line is commented out:
+- ZINVOICE: `*      include zsdi_inv_export.`
+- ZJ_INVOICE: `**      include zsdi_inv_export.`
+- ZRLB_INVOICE_NEW: `*include zsdi_inv_export.`
+
+An include checked on its own does not know its main program's declarations and settings. That causes the other eight errors: the "fixed point arithmetic" messages and "PA_VBELN is unknown". Seven of them are on **original lines**: 146, 186, 207, 219, 294, 301 and 310, and **the same errors appear with the original source**. Line 566 is our added switch, which gets the same "fixed point arithmetic" message as the original SQL lines. That is the same effect of checking without a main program, not a fault of the change. Because nothing includes ZSDI_INV_EXPORT, it never runs, and the credit note never prints from it.
+
+**Solution: no change for ZSDI_INV_EXPORT.**
+1. Restore the original version: SE38 → ZSDI_INV_EXPORT → **Utilities → Versions → Version Management**, retrieve the previous version, then activate it. Alternatively, if you have not transported it, simply delete the change from the transport. We removed ZSDI_INV_EXPORT from this branch.
+2. **Only two programs remain changed:**
+   - **YRLB_INVOICE**: credit / debit notes printed from billing output;
+   - **ZJ_INVOICE1**: the report with the billing number on its selection screen.
+
+   Please activate both (links in the entries above) and confirm, or send the exact error with the program name.
+
+**Summary of the credit note print programs**
+
+| Program | Change |
+|---|---|
+| YRLB_INVOICE | changed (print path) |
+| ZJ_INVOICE1 | changed |
+| ZINVOICE | not changed: a pasted copy of an OData method, never compiled |
+| INVOICESET_CREATE_ENTITY | not changed: no form; it e-mails invoices only, through YRLB_INVOICE |
+| ZSDI_INV_EXPORT | not changed: an include that no program uses |

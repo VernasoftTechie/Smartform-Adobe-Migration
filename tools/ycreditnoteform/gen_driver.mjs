@@ -34,7 +34,9 @@ const PROGRAMS = [
   // is unknown", line 22, legacy code). The real code is the method of the OData class (ZCL_ZRLB_INVOICE_PROJE_DPC_EXT, named in
   // YRLB_INVOICE); its change needs that class's source from the client.
   { prog: 'ZJ_INVOICE1', file: 'driver_ZJ_INVOICE1.txt', kind: 'print' },
-  { prog: 'ZSDI_INV_EXPORT', file: 'driver_ZSDI_INV_EXPORT.txt', kind: 'pdf' },
+  // ZSDI_INV_EXPORT removed 2026-12-02 (F103): an include that no program includes - every 'include zsdi_inv_export' in the
+  // callers is commented out (ZINVOICE, ZJ_INVOICE, ZRLB_INVOICE_NEW); SAP check: "No main program for include ZSDI_INV_EXPORT
+  // found". It never runs, so it needs no change.
 ];
 
 const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
