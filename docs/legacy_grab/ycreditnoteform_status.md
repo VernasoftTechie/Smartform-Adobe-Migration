@@ -324,3 +324,26 @@ As you asked ("Consider ALL by putting the swap condition with TVARVC mode"), th
 - **YRLB_INVOICE e-mail path (GV_FLAG set) still uses the Smart Form.** That path collects the OTF of several documents (invoices and credit notes) and converts them into **one** PDF. An Adobe form produces a PDF, not OTF, so it cannot be added to that collection. Options for the next version: (a) merge the PDFs, or (b) a separate PDF attachment for the credit notes. Tell us which you prefer; until then the e-mail stays exactly as today.
 - **Batch printing (e.g. VF31 in background).** The print paths open the Adobe print dialog the same way the Smart Form call did. Please include one background run in your test.
 - This is the first activation of these changes in your system. The test of the output itself is yours (UT). If you want the test steps, ask here and we send them.
+
+
+## 2026-12-02T10:49:04.000Z — Where to find the print program changes (they are not in abapGit)
+**These programs are not in abapGit - that is expected.** abapGit shows only the objects of package **ZAB_ADOBE** (the interface and the form). The print programs belong to other packages (ZFI, ZSD), so they are delivered as **source files** on this branch, and you apply them in SE38 (or ADT).
+
+**How to apply a program change**
+1. Open the file's link below in a browser. The "raw" link shows the plain source, ready to copy.
+2. **SE38**: enter the program name, choose Change, and **select all and replace** the source with the copied text. Alternatively, apply only the lines in the .diff file: lines starting with "+" are added, nothing is removed.
+3. **Check (Ctrl+F2), Activate (Ctrl+F3)**, and save in a transport.
+4. Confirm here, or send the exact error message with the program name.
+
+Every added line ends with `"BOLT`, so the change is easy to see in SE38.
+
+**Files**
+
+| Program | Complete source (raw, to copy) | Only the changes |
+|---|---|---|
+| YRLB_INVOICE | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/YRLB_INVOICE.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-ycreditnoteform/docs/driver_change/YRLB_INVOICE.diff |
+| ZINVOICE | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/ZINVOICE.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-ycreditnoteform/docs/driver_change/ZINVOICE.diff |
+| ZJ_INVOICE1 | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/ZJ_INVOICE1.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-ycreditnoteform/docs/driver_change/ZJ_INVOICE1.diff |
+| ZSDI_INV_EXPORT | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-ycreditnoteform/docs/driver_change/ZSDI_INV_EXPORT.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-ycreditnoteform/docs/driver_change/ZSDI_INV_EXPORT.diff |
+
+ZSDI_INV_EXPORT is an include: after activating it, also activate the program(s) that include it.
