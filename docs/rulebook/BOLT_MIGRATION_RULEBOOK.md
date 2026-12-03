@@ -7,8 +7,7 @@ run. It consolidates the project's scope, governance, the strategy catalogue
 `docs/BUILD_ISSUES_LOG.md`. It is maintained as **one file, by request only** —
 update it only when explicitly asked to; do not let it silently drift from the
 full documents in the repo (`docs/01_scope.md`, `docs/02_legacy_grab_spec.md`,
-`docs/04_global_style_catalogue.md`, `docs/05_individual_form_conversion_framework.md`,
-`docs/08_migration_operating_model.md`, `docs/strategy/*.md`,
+`docs/03_ticket_process.md`, `docs/strategy/*.md`,
 `docs/BUILD_ISSUES_LOG.md`), which remain the source of truth this file is
 generated from.
 
@@ -17,6 +16,11 @@ rendered or activated in a real SAP/Designer session — never invented. Where a
 pattern is still unconfirmed or only tested once, that is stated explicitly.
 Follow that same discipline going forward: never present a guess as a proven
 pattern.
+
+**Revision 2026-12-03 (on request, document review).** §0: driver programs are no longer read-only — every ticket delivers the driver
+change (`docs/strategy/S13_driver_program_switch.md`, F101-F103). The pilot documents `04`, `05`, `08` were retired; their
+still-valid rules live in `docs/01_scope.md`, `docs/03_ticket_process.md` and `docs/rulebook/ADOBE_FORM_BUILD_RULEBOOK.md` (v2.1),
+which wins wherever this file differs.
 
 **Revision 2026-10-09 (on request, for the bulk migration run).** Changed:
 §0 accuracy target (was "80–85% accepted"); §3 and §10 on Context
@@ -28,17 +32,13 @@ checkers). Everything else is unchanged.
 
 ---
 
-## 0. What this project delivers — and what it never touches
+## 0. What this project delivers — and what it never touches (revised 2026-12-03)
 
-- **Deliverable: Adobe Form design + interface only.** Every phase from
-  discovery onward produces a signed-off Adobe Form design. Nothing is ever
-  wired live, and no driver program is ever touched.
-- **Driver programs are permanently read-only.** They are read to understand
-  calling context (multiple drivers can call the same form for different
-  purposes) — never modified, never rewritten, never a target for "fixing" to
-  make a form appear to work. How an existing driver eventually reaches the
-  new Adobe Form is a separate, later, per-driver decision this project does
-  not propose or build.
+- **Deliverable: interface + Adobe Form + driver change** (`docs/01_scope.md`, user decision 2026-12-02).
+- **Driver programs: only the output call changes** (S13). Each source-scan candidate is first proven to be a live
+  program; legacy lines stay verbatim, added lines are marked `"BOLT`, the Smart Form stays behind TVARVC
+  `ZAB_ADOBE_SF_FALLBACK`, post-print logic keeps working. The change ships as files in `docs/driver_change/` that the client
+  applies; a driver is never rewritten to make a form appear to work.
 - **Never invent an SAP field, table, API signature, or driver identity.**
   Every fact about a specific form (interface, style, logo, driver program)
   comes from that form's legacy-grab snapshot (`docs/legacy_grab/<form>.md`
@@ -603,9 +603,8 @@ outline dropped or moved into the leader.
 7. **After every native SFP/Designer save**, diff per §6 before trusting the
    new pull as a baseline.
 8. **Match style/logo needs against the Global Style Catalogue**
-   (`docs/04_global_style_catalogue.md`) before designing anything
-   form-specific. Log any form-specific override back into the catalogue as
-   a candidate.
+   (`docs/global_data/`, SmartStyle exports on the branch) before designing anything
+   form-specific; read fonts with the effective style per node (rulebook 5.1b).
 9. **Anything unresolved** — no catalogue match, no way to verify a layout
    detail, a decision needing business input — becomes a named **Developer
    Extension Point**: a clearly labeled empty placeholder plus a
@@ -708,8 +707,7 @@ This section carries only the reusable rule each one produced.
 - **`YMM_ISSUE_RESERVATION_ADT`'s table row-repeat behavior** with real
   multi-row data has never been confirmed via a Design View screenshot.
 - Any Developer Extension Point logged in
-  `docs/05_individual_form_conversion_framework.md`'s post-implementation
-  checklist for a given form remains open until a functional owner resolves
+  a form's closing entry (post-implementation steps) remains open until a functional owner resolves
   it — never close one silently.
 - **Multi-page / flowed content** (a table that genuinely overflows one
   page, headers/footers repeating across pages) has **one candidate pattern,
@@ -756,7 +754,7 @@ lists every strategy currently on `main` — if it doesn't, the branch was cut
 from a stale `main`; delete it and recut rather than proceed with an
 outdated rulebook.
 
-Full detail: `docs/08_migration_operating_model.md` §8.
+Full sequence: `docs/03_ticket_process.md`.
 
 ## 13. Reference already-achieved scenarios before designing anything new
 

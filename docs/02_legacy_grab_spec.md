@@ -3,8 +3,8 @@
 `ZSF2AF_R_LEGACY_GRAB` produces one markdown snapshot per Smart Form
 (`docs/legacy_grab/<form>.md`). This is the source of truth Bolt reads before
 designing any Adobe Form conversion mapping — never a description of the
-form, the actual extracted facts. Driver programs are read-only inputs here,
-never a target for change (`docs/01_scope.md` §8).
+form, the actual extracted facts. Driver programs listed here are **candidates**: each is checked before
+the ticket's driver change is written (`docs/01_scope.md` §7, `docs/strategy/S13_driver_program_switch.md`).
 
 ## Update 2026-10-01 — increment C: real Context node shape per parameter
 
@@ -219,7 +219,7 @@ already automates the style/logo sweep. Not yet found; the safe way to look
 is the same `P_PROBE` pattern once a candidate name surfaces, not a guess
 baked into static code.
 
-See `docs/05_individual_form_conversion_framework.md` for how the design
+See `docs/rulebook/ADOBE_FORM_BUILD_RULEBOOK.md` and `docs/03_ticket_process.md` for how the design
 gets produced: Bolt reads the real XML to write a design spec; SFP's
 **"Create Adobe Form by Migration"** wizard is still the *build* mechanism
 (SAP's sanctioned tool, not a workaround) — but its output now gets
@@ -271,7 +271,7 @@ system-wide:
 Tick `P_GLOB` (instead of filling the per-form fields) and the report writes
 `global_smartstyles.txt` and `global_logos.txt` to `P_PATH` in one pass,
 then stops — does not run the legacy grab. Do this **once, up front**; see
-`docs/04_global_style_catalogue.md` for how it feeds the catalogue. Each
+`docs/global_data/README.md` for where the inventory is kept. Each
 form's own section 6/7 then only needs one name looked up in SE71 and
 matched against this inventory — not fresh research every time.
 
@@ -329,5 +329,5 @@ deferred**, not skipped:
    form is open in SE71/NACE.
 2. Drop the completed files into `docs/legacy_grab/` in this repo, commit, push.
 3. Bolt reads the snapshots directly and produces the risk score and the
-   Adobe Form design from them — never from a description, and never by
-   touching the driver program (`docs/01_scope.md` §8).
+   Adobe Form design from them — never from a description; driver changes follow
+   `docs/strategy/S13_driver_program_switch.md`.

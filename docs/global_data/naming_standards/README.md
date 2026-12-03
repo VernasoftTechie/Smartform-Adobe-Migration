@@ -1,8 +1,8 @@
 # Client Naming Standards
 
 The client's own object/field naming conventions and governance documents —
-not Vernasoft's default naming (`docs/05_individual_form_conversion_framework.md`'s
-`_ADT`/`_INT` convention, the Bolt Playbook §1.4 default). When the client has
+not Vernasoft's default naming (the `<legacy name>_ADT`/`_INT` convention of
+`docs/01_scope.md` §3, the Bolt Playbook §1.4 default). When the client has
 a mandated prefix, namespace, or naming policy, it is recorded here, and it
 **overrides** the Vernasoft default for every object built against it (Bolt
 Playbook §1.5).

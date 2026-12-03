@@ -14,5 +14,4 @@ For every reusable mapping, record:
 |---|---|---|---|
 | _(populate after SAP export)_ | | | |
 
-The approved mapping belongs in `docs/04_global_style_catalogue.md`; this
-folder preserves the raw source evidence it is based on.
+The approved mapping is the table above; this folder also preserves the raw source evidence it is based on.

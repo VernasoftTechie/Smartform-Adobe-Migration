@@ -20,8 +20,7 @@ push here works identically; either way lands in the same place.
    beside its inventory entry in `styles/`.
 4. Export each approved SE78 graphic and store its original binary and a
    provenance note in `logos/`.
-5. Update `docs/06_global_findings.md` with the inventory and
-   `docs/04_global_style_catalogue.md` with approved reusable style mappings.
+5. Keep the inventory and the approved reusable style mappings in `styles/README.md`.
 6. Place any client-supplied naming standard document in `naming_standards/`
    and any other client policy/instructions document in `policies/` as
    supplied — see each folder's own README.

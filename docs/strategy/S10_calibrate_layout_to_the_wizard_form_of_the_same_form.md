@@ -102,7 +102,7 @@ languages, repeating heading, growing cells); the verifier result including the 
 (first baseline of fitted cells, a row split across the page break, 3-digit item numbers, long values, order types without a
 printout) and the printouts / wizard forms still wanted.
 
-## 9. Relation to the generic design rulebook (`instructions/ADOBE_FORMS_DESIGN_MASTER_RULEBOOK.md`)
+## 9. Relation to the generic design rulebook (`docs/archive/ADOBE_FORMS_DESIGN_MASTER_RULEBOOK.md`)
 
 That document is form-type-agnostic and, by its maintainer's note, must not restyle a form already in flight (Helvetica, blue
 palette, zebra rows would break the pixel match the client expects). What applies here from it: business behaviour first

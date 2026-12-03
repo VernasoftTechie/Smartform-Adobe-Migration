@@ -6,7 +6,7 @@ readable in size-limited fragments), this one is small enough to read
 start to finish. That completeness is what makes it valuable: it exposed
 three structural defects in `z_mm_pr_form_adt.sfpf.xdp` that fragment
 reads of the larger reference had missed. See `docs/BUILD_ISSUES_LOG.md`
-entry F11 and `docs/03_version_history.md` v3.0 for the full story - this
+entry F11 (and the git history of the retired `docs/03_version_history.md`, v3.0) for the full story - this
 file only records what to reuse from it going forward.
 
 ## Confirmed conventions (apply to every future form)

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { extract, toMarkdown } from './legacy_xml_to_snapshot.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { model, nodes } = extract(path.join(root, 'docs/legacy_grab/ymmgrnnote.xml'), { globalDir: path.join(root, 'docs/global_data') });
+const { model, nodes } = extract(path.join(root, 'tools/fixtures/ymmgrnnote.xml'), { globalDir: path.join(root, 'docs/global_data') });
 const md = toMarkdown(model, nodes);
 const count = (t) => nodes.filter((n) => n.type === t).length;
 
