@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: waiting_manual
-UPDATED: 2026-12-02T10:30:53.000Z
-WAITING_ON: operator
-NOTE: The bank transfer driver change already has the TVARVC switch. Please apply docs/driver_change/YFI_BANKTRANSFER.abap in SE38, activate, and confirm the activation (or send the error).
+STATUS: in_progress
+UPDATED: 2026-12-03T07:10:11.563Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -192,3 +192,6 @@ Every added line ends with `"BOLT`, so the change is easy to see in SE38.
 | Program | Complete source (raw, to copy) | Only the changes |
 |---|---|---|
 | YFI_BANKTRANSFER | https://raw.githubusercontent.com/VernasoftTechie/Smartform-Adobe-Migration/vernasofttechie-yfi_banktransfer/docs/driver_change/YFI_BANKTRANSFER.abap | https://github.com/VernasoftTechie/Smartform-Adobe-Migration/blob/vernasofttechie-yfi_banktransfer/docs/driver_change/YFI_BANKTRANSFER.diff |
+
+## 2026-12-03T07:10:11.563Z — Manual activity confirmed
+Client confirmed the manual step is done: Based on the suggestion program has been replaced in the existing report. please provide me the next steps.
