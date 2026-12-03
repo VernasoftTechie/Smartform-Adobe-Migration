@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: in_progress
-UPDATED: 2026-12-03T07:10:11.563Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: waiting_manual
+UPDATED: 2026-12-03T07:30:00.000Z
+WAITING_ON: operator
+NOTE: Next steps: test ZBANKADVICE with the Adobe form (checklist in the entry), then transport and confirm here - we then close the ticket.
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -195,3 +195,30 @@ Every added line ends with `"BOLT`, so the change is easy to see in SE38.
 
 ## 2026-12-03T07:10:11.563Z — Manual activity confirmed
 Client confirmed the manual step is done: Based on the suggestion program has been replaced in the existing report. please provide me the next steps.
+
+## 2026-12-03T07:30:00.000Z — Next steps: test ZBANKADVICE with the Adobe form, then transport
+Thank you. The program YFI_BANKTRANSFER now contains the Adobe form call. Here are the next steps.
+
+**1. Make sure the program is active.** In SE38, the status next to YFI_BANKTRANSFER must say **Active**, not "Inactive". If it is inactive: Check (Ctrl+F2), then Activate (Ctrl+F3).
+
+**2. Test with T-code ZBANKADVICE (unit test).**
+
+| # | What to do | What you should see |
+|---|---|---|
+| 1 | Run **ZBANKADVICE**: company code, fiscal year, posting date and the payment G/L account (160000-199999 with last digit 1). Optionally a bank key. | The pop-up list of payments, as before |
+| 2 | Tick **one payment** with **2 or more beneficiaries** and continue | The **print dialog** appears, as before |
+| 3 | Choose **Print preview** | The letter: date, bank address, "Attention: Branch Manager", "Fund Transfer", the sentence with amount and amount in words, the table (S.NO, REF, beneficiary, bank, branch, sort code, account, amount), "Please treat as VERY URGENT.", the signatures. Compare it with an old letter for the same payment |
+| 4 | Payment with document type **BT** | The beneficiary column shows **DANGOTE CEMENT PLC** |
+| 5 | **Print** the payment for real (to a printer or spool) | A spool request is created, and the payment is recorded as printed (table YFI_BANKADVICE) |
+| 6 | Print the **same payment again** | **"Re-Printed"** appears in light grey over the table |
+| 7 | Cancel the print dialog instead | Nothing is printed and nothing is recorded |
+
+**3. Test the switch back to the Smart Form (optional, recommended once).**
+- In **STVARV**, on the selection options tab, create **ZAB_ADOBE_SF_FALLBACK** with the value **YFI_BANKTRANSFER**, save, and print a payment: **the old Smart Form** prints.
+- Delete the entry (or its value) again, and print once more: **the Adobe form** prints.
+
+The switch also covers future forms: each form gets its own value in the same selection option.
+
+**4. Transport.** Release the transport with YFI_BANKTRANSFER (the program), the interface and the form YFI_BANKTRANSFER_INT / _ADT. Make sure the form and the interface go **together with** the program. Then repeat a short test in the next system. If you use the switch there, create the STVARV entry in that system too (it is client data, not transported).
+
+**5. Confirm here.** Tell us "tested OK", or what differs: which step, with a screenshot. We fix it the same day. After your OK we close the ticket.
