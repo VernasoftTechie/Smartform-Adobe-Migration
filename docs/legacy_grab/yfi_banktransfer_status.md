@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: in_progress
-UPDATED: 2026-12-03T12:20:39.996Z
-WAITING_ON: engineer
-NOTE: 
+STATUS: completed
+UPDATED: 2026-12-03T12:26:34.000Z
+WAITING_ON: 
+NOTE: Closed on your confirmation: form, interface and print program YFI_BANKTRANSFER (ZBANKADVICE) active and tested. Raise a concern any time.
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -225,3 +225,17 @@ The switch also covers future forms: each form gets its own value in the same se
 
 ## 2026-12-03T12:20:39.996Z — Manual activity confirmed
 Client confirmed the manual step is done: Yes, I have done the given steps, please close the ticket.
+
+## 2026-12-03T12:26:34.000Z — Completed
+Thank you for doing the test steps. The migration of YFI_BANKTRANSFER is complete:
+
+| Object | State |
+|---|---|
+| YFI_BANKTRANSFER_INT / YFI_BANKTRANSFER_ADT | active, preview confirmed |
+| YFI_BANKTRANSFER (T-code ZBANKADVICE) | prints the Adobe form; reprint watermark and the YFI_BANKADVICE log as before |
+
+**Switching back** to the old Smart Form at any time: in STVARV, add the selection option **ZAB_ADOBE_SF_FALLBACK** with the value **YFI_BANKTRANSFER**. Remove the entry to use the Adobe form again. The entry is client data, so create it in each system where you want to use it.
+
+**Remember the transport:** the program, the interface and the form go together.
+
+**If you notice anything later** (fonts, positions, large amounts, long names), raise it here and we will do a follow-up version.
