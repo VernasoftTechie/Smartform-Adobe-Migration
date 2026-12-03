@@ -1,9 +1,9 @@
 # Migration Status — YFI_BANKTRANSFER
 
-STATUS: waiting_manual
-UPDATED: 2026-12-03T07:30:00.000Z
-WAITING_ON: operator
-NOTE: Next steps: test ZBANKADVICE with the Adobe form (checklist in the entry), then transport and confirm here - we then close the ticket.
+STATUS: in_progress
+UPDATED: 2026-12-03T12:20:39.996Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-7
 
@@ -222,3 +222,6 @@ The switch also covers future forms: each form gets its own value in the same se
 **4. Transport.** Release the transport with YFI_BANKTRANSFER (the program), the interface and the form YFI_BANKTRANSFER_INT / _ADT. Make sure the form and the interface go **together with** the program. Then repeat a short test in the next system. If you use the switch there, create the STVARV entry in that system too (it is client data, not transported).
 
 **5. Confirm here.** Tell us "tested OK", or what differs: which step, with a screenshot. We fix it the same day. After your OK we close the ticket.
+
+## 2026-12-03T12:20:39.996Z — Manual activity confirmed
+Client confirmed the manual step is done: Yes, I have done the given steps, please close the ticket.
