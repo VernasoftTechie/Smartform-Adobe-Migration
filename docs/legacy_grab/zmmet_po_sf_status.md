@@ -1,7 +1,7 @@
 # Migration Status — ZMMET_PO_SF
 
-STATUS: open_for_concerns
-UPDATED: 2026-12-04T06:32:46.862Z
+STATUS: in_progress
+UPDATED: 2026-12-04T06:34:43.000Z
 WAITING_ON: engineer
 NOTE: 
 STOP: none
@@ -350,3 +350,14 @@ Client confirmed the manual step is done.
 
 ## 2026-12-04T06:32:46.862Z — Concern raised
 Whats the update on this ticket..?
+
+## 2026-12-04T06:34:43.000Z — Update on this ticket
+Thank you for asking - here is where it stands, honestly.
+
+**Done:** the interface ZMMET_PO_SF_INT, the Context and the layout of ZMMET_PO_SF_ADT, cross-checked against your legacy printout (entry of 2026-10-10). You confirmed the pull on 2026-10-12.
+
+**Still missing from our side - started now:** the **print program change**. Since 2026-12-02 every migration also delivers the change to the driver program, so the purchase order really prints with the Adobe form. For this form that is include ZMMET_PO_DRIVER_RP_FRMS of program ZMMET_PO_DRIVER_RP (output type routine ENTRY_NEU). Until it is applied, ME23N / ME9F still print the old Smart Form, which is also why the tests of 2026-10-10 could not be run through the normal print. The change comes as files on this branch (`docs/driver_change/`): the legacy code stays as it is, only the form call is added and marked, and the Smart Form stays available behind one TVARVC entry so you can switch back at any time. I will post it here today, with the exact steps.
+
+**Then from your side (one step, I will ask for it with the files):** apply the change, print the test orders of 2026-10-10 and send one line per test (PASS or what is wrong) plus a preview PDF of the same service PO as `ZETO Smartform Output.pdf`. Still open as well: French wording (English only so far), and whether the standard texts ZPOI_ET / ZPOL_ET exist in your system.
+
+Nothing is needed from you right now.
