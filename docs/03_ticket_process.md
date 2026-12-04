@@ -47,12 +47,17 @@ Entry contents:
 - what was checked (parity, lint);
 - what is unproven (activation);
 - the client's steps:
-  1. switch the abapGit repository to this branch, pull (package ZAB_ADOBE), and **untick any offered deletion**;
-  2. activate `<FORM>_INT`;
-  3. in SFP, create the empty `<FORM>_ADT` on that interface, activate it, then Stage / Commit / Push it to this branch;
-  4. **I've done this — confirm**.
+  1. optional, recommended (Bolt v2.4.0): on the migration page, **Check code** - Bolt syntax-checks the interface on the branch in the client system before anything is pulled;
+  2. switch the abapGit repository to this branch, pull (package ZAB_ADOBE), and **untick any offered deletion**;
+  3. activate `<FORM>_INT`;
+  4. in SFP, create the empty `<FORM>_ADT` on that interface, activate it, then Stage / Commit / Push it to this branch;
+  5. **I've done this — confirm**.
 
 Header: `STATUS: waiting_manual`, `WAITING_ON: operator`.
+
+**Code check entries (Bolt v2.4.0).** *Check code* writes a client entry to the status file:
+- `Code check failed` — header becomes `STATUS: open_for_concerns`, `WAITING_ON: engineer`, NOTE cleared. The entry lists each object with ERROR / WARNING / OK, the line (interface: section and line, e.g. *Initialization line 2*) and SAP's message. The window treats it like a concern: fix on the branch, then ask the client to run the check again. The check stops at the first error per object, so expect a second round.
+- `Code check passed` — header unchanged; information only. It does **not** release a WAITING_ON hand-off: only *I've done this — confirm* does.
 
 ## 4. Context and layout (window)
 
@@ -90,7 +95,7 @@ Released by the client confirming the form preview. The driver change can also g
 2. Change each live driver (S13). Store `docs/driver_change/<PROGRAM>.abap` (full source) and `<PROGRAM>.diff`.
 3. Entry contents:
    - the programs, and which transaction / output type uses each;
-   - the steps: open in SE38 / ADT, replace the source, check, activate, transport;
+   - the steps: *Check code* in Bolt first (v2.4.0: the new source is checked inside its main programs; a warning means the program in the system is not the one the change was made from), then open in SE38 / ADT, replace the source, check, activate, transport;
    - the TVARVC entry: create `ZAB_ADOBE_SF_FALLBACK` (type S) **without** a value for Adobe. LOW = Smart Form name switches back;
    - the unit-test steps: only when the client asks for them, or when the program is not obvious.
 
