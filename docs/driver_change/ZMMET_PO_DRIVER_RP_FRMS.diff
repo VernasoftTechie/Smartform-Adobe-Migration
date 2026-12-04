@@ -1,0 +1,156 @@
+--- ZMMET_PO_DRIVER_RP_FRMS (legacy, as in the system)
++++ ZMMET_PO_DRIVER_RP_FRMS (with the Adobe form call)
+@@ -827,6 +827,21 @@ FORM print_form .
+         lv_fname1          TYPE rs38l_fnam,                 "#EC NEEDED
+         ls_output_options  TYPE ssfcompop,
+         ls_output_options1 TYPE ssfcompop.                  "#EC NEEDED
++* BOLT (Window-4, 2026-12-04): print with the Adobe form ZMMET_PO_SF_ADT.
++* TVARVC selection option ZAB_ADOBE_SF_FALLBACK (type S) with LOW = ZMMET_PO_SF
++* switches this program back to the Smart Form below (UT comparison, rollback).
++  SELECT SINGLE low FROM tvarvc INTO @DATA(lv_sf_fallback) "BOLT
++    WHERE name = 'ZAB_ADOBE_SF_FALLBACK' "BOLT
++      AND type = 'S' "BOLT
++      AND low  = 'ZMMET_PO_SF'. "BOLT
++  IF sy-subrc <> 0. "BOLT
++    DATA(lv_adobe_subrc) = 4. "BOLT
++    PERFORM display_adobe_form CHANGING lv_adobe_subrc. "BOLT
++*   ENTRY_NEU reads SY-SUBRC after PRINT_FORM: 0 = form output, as after the Smart Form call.
++    sy-subrc = lv_adobe_subrc. "BOLT
++    RETURN. "BOLT
++  ENDIF. "BOLT
++* BOLT end of change - the Smart Form call below is unchanged
+ *get smartform FM name
+   CALL FUNCTION 'SSF_FUNCTION_MODULE_NAME'
+     EXPORTING
+@@ -934,3 +949,131 @@ FORM letter_change .
+       output_string = lv_vtext.
+ 
+ ENDFORM.                    " LETTER_CHANGE
++
++*&---------------------------------------------------------------------*
++*&      Form  DISPLAY_ADOBE_FORM - BOLT (Window-4, 2026-12-04)
++*&---------------------------------------------------------------------*
++* Prints the purchase order with the Adobe form ZMMET_PO_SF_ADT, with the same data
++* as the Smart Form call in PRINT_FORM. The print dialog appears as before (no
++* output options are passed). CV_SUBRC = 0 when the form was output, as the Smart
++* Form call returned SY-SUBRC = 0, so ENTRY_NEU clears RETURN_CODE as before;
++* cancelled dialog or an output error: CV_SUBRC <> 0, nothing is reported as done.
++*----------------------------------------------------------------------*
++FORM display_adobe_form CHANGING cv_subrc TYPE sy-subrc. "BOLT
++
++  DATA ls_outputparams TYPE sfpoutputparams. "BOLT
++  DATA ls_docparams    TYPE sfpdocparams. "BOLT
++  DATA lv_fm_name      TYPE funcname. "BOLT
++  DATA lv_form_subrc   TYPE sy-subrc. "BOLT
++
++  cv_subrc = 4. "BOLT
++  CALL FUNCTION 'FP_JOB_OPEN' "BOLT
++    CHANGING "BOLT
++      ie_outputparams = ls_outputparams "BOLT
++    EXCEPTIONS "BOLT
++      cancel          = 1 "BOLT
++      usage_error     = 2 "BOLT
++      system_error    = 3 "BOLT
++      internal_error  = 4 "BOLT
++      OTHERS          = 5. "BOLT
++  IF sy-subrc <> 0. "BOLT
++    RETURN.   " print dialog cancelled or no output device: nothing printed "BOLT
++  ENDIF. "BOLT
++
++  TRY. "BOLT
++      CALL FUNCTION 'FP_FUNCTION_MODULE_NAME' "BOLT
++        EXPORTING "BOLT
++          i_name     = 'ZMMET_PO_SF_ADT' "BOLT
++        IMPORTING "BOLT
++          e_funcname = lv_fm_name. "BOLT
++    CATCH cx_fp_api_repository cx_fp_api_usage cx_fp_api_internal INTO DATA(lo_fp_error). "BOLT
++      MESSAGE lo_fp_error->get_text( ) TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++      CALL FUNCTION 'FP_JOB_CLOSE' "BOLT
++        EXCEPTIONS "BOLT
++          OTHERS = 1. "BOLT
++      RETURN. "BOLT
++  ENDTRY. "BOLT
++
++  ls_docparams-langu = sy-langu. "BOLT
++  CALL FUNCTION lv_fm_name "BOLT
++    EXPORTING "BOLT
++      /1bcdwb/docparams = ls_docparams "BOLT
++      v_company_name    = v_company_name "BOLT
++      v_pono            = v_pono "BOLT
++      v_departmnt       = v_departmnt "BOLT
++      v_bedat           = v_bedat "BOLT
++      v_podate          = v_podate "BOLT
++      v_banfn           = v_banfn "BOLT
++      v_badat           = v_badat "BOLT
++      wa_plant          = wa_plant "BOLT
++      v_bsart           = v_bsart "BOLT
++      v_flag            = v_flag "BOLT
++      v_fval            = v_fval "BOLT
++      v_fval1           = v_fval1 "BOLT
++      iv_rel_indicator  = v_frgke "BOLT
++      wa_vend           = wa_vend "BOLT
++      v_bednr           = v_bednr "BOLT
++      v_zterm           = v_zterm "BOLT
++      v_text1           = v_text1 "BOLT
++      v_ebeln           = v_ebeln "BOLT
++      lv_kwert          = lv_kwert "BOLT
++      lv_eindt          = lv_eindt "BOLT
++      lv_oth            = lv_oth "BOLT
++      lv_vtext          = lv_vtext "BOLT
++      v1_kwert          = v1_kwert "BOLT
++      v2_kwert          = v2_kwert "BOLT
++      gv_inco1          = gv_inco1 "BOLT
++      gv_inco2          = gv_inco2 "BOLT
++      v_waers           = v_waers "BOLT
++      v_netpr           = v_netpr "BOLT
++      v_netwr           = v_netwr "BOLT
++      v_lvalue          = v_lvalue "BOLT
++      lv_kwert1         = lv_kwert1 "BOLT
++      v_email           = v_email "BOLT
++      wa_t005t          = wa_t005t "BOLT
++      v_buyertelfx      = v_buyertelfx "BOLT
++      v_buyeremail      = v_buyeremail "BOLT
++      v1_zdoc           = v1_zdoc "BOLT
++      v1_zfob           = v1_zfob "BOLT
++      v1_zpk1           = v1_zpk1 "BOLT
++      lv_airsea         = lv_airsea "BOLT
++      lv_downtext       = lv_downtext "BOLT
++      lv_ktokk          = lv_ktokk "BOLT
++      lv_dollars        = lv_dollars "BOLT
++      lv_cents          = lv_cents "BOLT
++      lv_ktext          = lv_ktext "BOLT
++      lv_landx50        = lv_landx50 "BOLT
++      lv_bezei          = lv_bezei "BOLT
++      lv_str3           = lv_str3 "BOLT
++      lv_str6           = lv_str6 "BOLT
++      lv_lifnr          = v_lifnr "BOLT
++      lv_reswk          = lv_reswk "BOLT
++      v_buyertele       = v_buyertele "BOLT
++      g_ername          = g_ername "BOLT
++      v_kwert           = v_kwert "BOLT
++      v_potext          = lv_potext "BOLT
++    TABLES "BOLT
++      it_ekpo           = it_ekpo "BOLT
++      it_esll           = it_esll "BOLT
++      it_eban           = it_eban "BOLT
++    EXCEPTIONS "BOLT
++      usage_error       = 1 "BOLT
++      system_error      = 2 "BOLT
++      internal_error    = 3 "BOLT
++      OTHERS            = 4. "BOLT
++  lv_form_subrc = sy-subrc. "BOLT
++  IF lv_form_subrc <> 0. "BOLT
++    MESSAGE |Adobe form ZMMET_PO_SF_ADT: output error { lv_form_subrc }| TYPE 'S' DISPLAY LIKE 'E'. "BOLT
++  ENDIF. "BOLT
++
++  CALL FUNCTION 'FP_JOB_CLOSE' "BOLT
++    EXCEPTIONS "BOLT
++      usage_error    = 1 "BOLT
++      system_error   = 2 "BOLT
++      internal_error = 3 "BOLT
++      OTHERS         = 4. "BOLT
++  IF sy-subrc = 0 AND lv_form_subrc = 0. "BOLT
++    cv_subrc = 0. "BOLT
++  ENDIF. "BOLT
++
++ENDFORM.                    " DISPLAY_ADOBE_FORM "BOLT
