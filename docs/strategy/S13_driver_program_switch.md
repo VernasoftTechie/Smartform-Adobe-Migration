@@ -49,6 +49,10 @@ The Adobe call is placed in a new routine (`FORM display_adobe_form`) with the s
 - **Post-print logic keeps working.**
   - Set what the program read from `job_output_info` from the job result instead. For example, `outputdone` = `lines( ls_job_result-spoolids ) > 0`.
   - Reprint logs, `NAST` processing and status updates then run as before.
+- **The caller's return code (F104).** A NACE entry routine (ENTRY_NEU, ENTRY) often reads SY-SUBRC after the print routine to
+  clear RETURN_CODE. Then the Adobe routine takes `CHANGING cv_subrc` (4 at the start, 0 only when the form call and `FP_JOB_CLOSE`
+  succeeded) and the switch sets `sy-subrc = lv_adobe_subrc` before `RETURN`. `FP_JOB_CLOSE` sets SY-SUBRC 0 even after a failed
+  form call, so never rely on the last statement. Precedent: `tools/zmmet_po_sf/gen_driver.mjs` on `vernasofttechie-zmmet_po_sf`.
 - **PDF / e-mail paths:**
   - set `ls_outputparams-getpdf = abap_true` and `nodialog = abap_true`;
   - read `ls_formoutput-pdf` from the form call's `/1bcdwb/formoutput`;
