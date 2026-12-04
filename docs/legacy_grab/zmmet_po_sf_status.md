@@ -1,7 +1,7 @@
 # Migration Status — ZMMET_PO_SF
 
-STATUS: in_progress
-UPDATED: 2026-10-12T13:14:58.909Z
+STATUS: open_for_concerns
+UPDATED: 2026-12-04T06:32:46.862Z
 WAITING_ON: engineer
 NOTE: 
 STOP: none
@@ -347,3 +347,6 @@ Please pull the branch onto form ZMMET_PO_SF_ADT (the interface needs a pull onl
 
 ## 2026-10-12T13:14:58.908Z — Manual activity confirmed
 Client confirmed the manual step is done.
+
+## 2026-12-04T06:32:46.862Z — Concern raised
+Whats the update on this ticket..?
