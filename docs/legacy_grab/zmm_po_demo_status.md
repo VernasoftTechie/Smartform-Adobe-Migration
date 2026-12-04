@@ -1,9 +1,9 @@
 # Migration Status — ZMM_PO_DEMO
 
-STATUS: waiting_manual
-UPDATED: 2026-10-06T07:00:34.000Z
-WAITING_ON: operator
-NOTE: Layout with page continuation pushed - pull it, activate, and preview with a purchase order of more than 29 items (and a short one), then confirm or report what you see.
+STATUS: in_progress
+UPDATED: 2026-12-04T15:43:51.095Z
+WAITING_ON: engineer
+NOTE: 
 STOP: none
 CLAIMED_BY: Window-1
 
@@ -103,3 +103,6 @@ The layout in `src/zmm_po_demo_adt.sfpf.xdp` now continues onto further pages. T
 5. If it looks right, confirm. If anything is off, tell me which page and what you see (a screenshot helps). If you adjust in Designer and push, I compare your save against this version before building on it.
 
 **Still open:** the title and text fonts are still Arial placeholders until the `ZMM_STYLE` definition is supplied (download it in SMARTSTYLES > Utilities > Download and add it under "SmartStyle exports" in Configure, or tell me the font, size and alignment of paragraph `P1` and the default paragraph).
+
+## 2026-12-04T15:43:51.095Z — Manual activity confirmed
+Client confirmed the manual step is done: All process done, please close it.
